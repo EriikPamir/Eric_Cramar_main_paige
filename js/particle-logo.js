@@ -31,7 +31,9 @@ var PARTICLE_SCROLL_STRENGTH = 9; /* how hard scrolling the mark out of view blo
 var PARTICLE_SCROLL_EASE = 0.045; /* how gradually the scroll force ramps up/down, so it never snaps */
 
 /* Each particle picks one of these at random. Edit to change the palette. */
-var PARTICLE_COLORS = ["#0a7cff", "#22d3ee", "#8b5cf6", "#f472b6", "#ffffff"];
+/* Paper-cut palette: orange accent, teal, coral + warm gray — all readable
+   on both the light paper card and the dark theme. */
+var PARTICLE_COLORS = ["#f26a1f", "#ffa166", "#2fb5a9", "#8fdcd2", "#f0736a", "#a19b95"];
 
 document.addEventListener("DOMContentLoaded", function () {
   var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

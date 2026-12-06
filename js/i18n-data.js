@@ -18,13 +18,20 @@ window.I18N = {
     "nav.contact": "Contact",
     "nav.cta": "Start a Project",
 
-    "hero.title": "We build the digital presence your business deserves.",
+    "hero.eyebrow": "Websites · Web apps · E-commerce",
+    "hero.banner1": "Design",
+    "hero.banner3": "Build",
+    "hero.chip1.label": "Simple sites launch in",
+    "hero.chip1.value": "1–2 weeks",
+    "hero.chip2.label": "Every project",
+    "hero.chip2.value": "Mobile-first",
+    "hero.title": "We build the <strong>digital presence</strong> your business deserves.",
     "hero.subtitle": "Websites, web applications and digital experiences built for modern businesses.",
     "hero.cta_primary": "Start a Project",
     "hero.cta_secondary": "Explore Our Work",
 
     "value.eyebrow": "Why it matters",
-    "value.title": "A website should do more than simply exist online.",
+    "value.title": "A website should do more than <strong>simply exist online.</strong>",
     "value.item1.title": "Build trust",
     "value.item1.desc": "A polished, professional presence tells visitors your business is legitimate and worth their time.",
     "value.item2.title": "Look professional",
@@ -39,7 +46,7 @@ window.I18N = {
     "value.item6.desc": "Built to grow — new pages, features and integrations can be added as your business expands.",
 
     "services.eyebrow": "What we do",
-    "services.title": "Services built around your business",
+    "services.title": "<strong>Services</strong> built around your business",
     "services.01.title": "Website Development",
     "services.01.desc": "Landing pages, business and corporate websites — built responsive from the ground up, with contact forms and the integrations you need.",
     "services.01.tag1": "Landing Pages",
@@ -83,7 +90,7 @@ window.I18N = {
     "services.06.tag4": "Product Management",
 
     "work.eyebrow": "Selected work",
-    "work.title": "Five ways we bring a business online",
+    "work.title": "Five ways we bring a <strong>business online</strong>",
     "work.intro": "These five demonstration projects showcase different technical and business capabilities. As real client work is completed, they'll gradually be replaced by real case studies.",
     "work.meta.implemented": "What was implemented",
     "work.meta.features": "Key features",
@@ -152,7 +159,7 @@ window.I18N = {
     "work.05.budget": "Starting from $1,000",
 
     "process.eyebrow": "How we work",
-    "process.title": "A clear process, start to finish",
+    "process.title": "A <strong>clear process</strong>, start to finish",
     "process.step1.name": "Discover",
     "process.step1.desc": "Discuss your business, audience, goals and requirements.",
     "process.step2.name": "Define",
@@ -169,7 +176,7 @@ window.I18N = {
     "process.step7.desc": "Ongoing support and future development, whenever you need it.",
 
     "pricing.eyebrow": "Pricing",
-    "pricing.title": "Straightforward pricing to start",
+    "pricing.title": "<strong>Straightforward pricing</strong> to start",
     "pricing.subtitle": "Final pricing depends on project scope, functionality and requirements — these are starting points.",
     "pricing.starting_at": "starting at",
     "pricing.cta": "Start a Project",
@@ -200,13 +207,13 @@ window.I18N = {
     "pricing.addon": "Optional advanced animations can be added to any package, priced separately from approximately $100–300+ depending on complexity.",
 
     "about.eyebrow": "About the studio",
-    "about.title": "A small studio, built for direct work with real businesses.",
+    "about.title": "A small studio, built for <strong>direct work</strong> with real businesses.",
     "about.p1": "Eric Kramar Studio LLC designs and builds websites, web applications and digital experiences for small and medium businesses across the US. We work closely with each client — no account managers, no hand-offs, no bloated process. Just a clear plan, honest scope, and a site built to actually perform for your business.",
     "about.p2": "The studio was started to give small businesses the kind of thoughtful, modern digital presence that's usually reserved for much bigger budgets — without pretending to be a big agency to do it.",
     "about.founder_role": "Founder, Eric Kramar Studio LLC",
 
     "why.eyebrow": "Why work with us",
-    "why.title": "What working with us actually looks like",
+    "why.title": "What working with us <strong>actually looks like</strong>",
     "why.card1.title": "Custom Solutions",
     "why.card1.desc": "Solutions are created around the needs of each business — not a one-size-fits-all template.",
     "why.card2.title": "Design + Development",
@@ -221,7 +228,7 @@ window.I18N = {
     "why.card6.desc": "Projects are built to be expanded as your business grows, not rebuilt from scratch.",
 
     "faq.eyebrow": "FAQ",
-    "faq.title": "Questions we hear a lot",
+    "faq.title": "<strong>Questions</strong> we hear a lot",
     "faq.q1.q": "How much does a website cost?",
     "faq.q1.a": "One-page sites start at $300. Multi-page sites start at $370 ($300 for the first page, $70 for each additional page). Final pricing depends on scope and functionality.",
     "faq.q2.q": "How long does development take?",
@@ -252,7 +259,7 @@ window.I18N = {
     "faq.q14.a": "We make sure everything runs smoothly after launch, and remain available for ongoing support and future development as your business grows.",
 
     "contact.eyebrow": "Get in touch",
-    "contact.title": "Have a project in mind?<br />Let's build something meaningful.",
+    "contact.title": "Have a project in mind?<br />Let's build something <strong>meaningful.</strong>",
     "contact.cta": "Start Your Project",
     "contact.location": "Pennsylvania, USA",
 
@@ -261,7 +268,7 @@ window.I18N = {
     "footer.terms": "Terms of Service",
 
     "start.eyebrow": "Start a project",
-    "start.title": "Tell us about your project.",
+    "start.title": "Tell us about <strong>your project.</strong>",
     "start.intro": "Share a few details and we'll get back to you with next steps — usually within one to two business days.",
     "start.step1": "We review your project and reply with initial thoughts.",
     "start.step2": "We schedule a short call to discuss scope and goals.",
@@ -390,13 +397,20 @@ window.I18N = {
     "nav.contact": "Контакты",
     "nav.cta": "Начать проект",
 
-    "hero.title": "Мы создаём цифровое присутствие, которого заслуживает ваш бизнес.",
+    "hero.eyebrow": "Сайты · Веб-приложения · E-commerce",
+    "hero.banner1": "Дизайн",
+    "hero.banner3": "Разработка",
+    "hero.chip1.label": "Простой сайт — за",
+    "hero.chip1.value": "1–2 недели",
+    "hero.chip2.label": "Каждый проект",
+    "hero.chip2.value": "Mobile-first",
+    "hero.title": "Мы создаём <strong>цифровое присутствие</strong>, которого заслуживает ваш бизнес.",
     "hero.subtitle": "Сайты, веб-приложения и цифровые решения для современного бизнеса.",
     "hero.cta_primary": "Начать проект",
     "hero.cta_secondary": "Наши работы",
 
     "value.eyebrow": "Почему это важно",
-    "value.title": "Сайт должен быть не просто присутствием в интернете.",
+    "value.title": "Сайт должен быть не просто <strong>присутствием в интернете.</strong>",
     "value.item1.title": "Вызывает доверие",
     "value.item1.desc": "Отточенный, профессиональный вид сайта показывает посетителям, что ваш бизнес надёжен и заслуживает их времени.",
     "value.item2.title": "Выглядит профессионально",
@@ -411,7 +425,7 @@ window.I18N = {
     "value.item6.desc": "Создан с расчётом на рост — новые страницы, функции и интеграции можно добавлять по мере роста бизнеса.",
 
     "services.eyebrow": "Что мы делаем",
-    "services.title": "Услуги, выстроенные вокруг вашего бизнеса",
+    "services.title": "<strong>Услуги</strong>, выстроенные вокруг вашего бизнеса",
     "services.01.title": "Разработка сайтов",
     "services.01.desc": "Лендинги, бизнес- и корпоративные сайты — адаптивные с самого начала, с формами обратной связи и нужными интеграциями.",
     "services.01.tag1": "Лендинги",
@@ -455,7 +469,7 @@ window.I18N = {
     "services.06.tag4": "Управление товарами",
 
     "work.eyebrow": "Избранные работы",
-    "work.title": "Пять способов вывести бизнес в онлайн",
+    "work.title": "Пять способов вывести <strong>бизнес в онлайн</strong>",
     "work.intro": "Эти пять демонстрационных проектов показывают разные технические и бизнес-возможности. По мере завершения реальных проектов они будут постепенно заменяться настоящими кейсами.",
     "work.meta.implemented": "Что было реализовано",
     "work.meta.features": "Ключевые функции",
@@ -524,7 +538,7 @@ window.I18N = {
     "work.05.budget": "От $1 000",
 
     "process.eyebrow": "Как мы работаем",
-    "process.title": "Понятный процесс от начала до конца",
+    "process.title": "<strong>Понятный процесс</strong> от начала до конца",
     "process.step1.name": "Изучение",
     "process.step1.desc": "Обсуждаем ваш бизнес, аудиторию, цели и требования.",
     "process.step2.name": "Определение",
@@ -541,7 +555,7 @@ window.I18N = {
     "process.step7.desc": "Постоянная поддержка и дальнейшее развитие — когда бы это ни понадобилось.",
 
     "pricing.eyebrow": "Цены",
-    "pricing.title": "Понятные цены для старта",
+    "pricing.title": "<strong>Понятные цены</strong> для старта",
     "pricing.subtitle": "Итоговая стоимость зависит от объёма проекта, функциональности и требований — это стартовые значения.",
     "pricing.starting_at": "от",
     "pricing.cta": "Начать проект",
@@ -572,13 +586,13 @@ window.I18N = {
     "pricing.addon": "Продвинутую анимацию можно добавить к любому пакету — оценивается отдельно, примерно от $100–300+ в зависимости от сложности.",
 
     "about.eyebrow": "О студии",
-    "about.title": "Небольшая студия для прямой работы с реальным бизнесом.",
+    "about.title": "Небольшая студия для <strong>прямой работы</strong> с реальным бизнесом.",
     "about.p1": "Eric Kramar Studio LLC разрабатывает сайты, веб-приложения и цифровые решения для малого и среднего бизнеса по всей территории США. Мы тесно работаем с каждым клиентом — без менеджеров по работе с клиентами, лишних передач и раздутых процессов. Просто чёткий план, честный объём работ и сайт, который реально работает на ваш бизнес.",
     "about.p2": "Студия была создана, чтобы дать малому бизнесу тот вдумчивый, современный уровень цифрового присутствия, который обычно доступен только при куда больших бюджетах — без притворства, что мы большое агентство.",
     "about.founder_role": "Основатель, Eric Kramar Studio LLC",
 
     "why.eyebrow": "Почему стоит работать с нами",
-    "why.title": "Как на самом деле выглядит работа с нами",
+    "why.title": "Как на самом деле <strong>выглядит работа</strong> с нами",
     "why.card1.title": "Индивидуальные решения",
     "why.card1.desc": "Решения создаются под потребности конкретного бизнеса — а не по универсальному шаблону.",
     "why.card2.title": "Дизайн + разработка",
@@ -593,7 +607,7 @@ window.I18N = {
     "why.card6.desc": "Проекты создаются с возможностью расширения по мере роста бизнеса, а не пересборки с нуля.",
 
     "faq.eyebrow": "Вопросы",
-    "faq.title": "Вопросы, которые мы слышим часто",
+    "faq.title": "<strong>Вопросы</strong>, которые мы слышим часто",
     "faq.q1.q": "Сколько стоит сайт?",
     "faq.q1.a": "Одностраничные сайты — от $300. Многостраничные — от $370 ($300 за первую страницу, $70 за каждую следующую). Итоговая цена зависит от объёма и функциональности.",
     "faq.q2.q": "Сколько времени занимает разработка?",
@@ -624,7 +638,7 @@ window.I18N = {
     "faq.q14.a": "Мы следим, чтобы всё работало стабильно после запуска, и остаёмся на связи для постоянной поддержки и дальнейшего развития по мере роста вашего бизнеса.",
 
     "contact.eyebrow": "Свяжитесь с нами",
-    "contact.title": "Есть идея проекта?<br />Давайте создадим что-то значимое.",
+    "contact.title": "Есть идея проекта?<br />Давайте создадим что-то <strong>значимое.</strong>",
     "contact.cta": "Начать ваш проект",
     "contact.location": "Пенсильвания, США",
 
@@ -633,7 +647,7 @@ window.I18N = {
     "footer.terms": "Условия использования",
 
     "start.eyebrow": "Начать проект",
-    "start.title": "Расскажите нам о вашем проекте.",
+    "start.title": "Расскажите нам о <strong>вашем проекте.</strong>",
     "start.intro": "Поделитесь деталями — мы свяжемся с вами с дальнейшими шагами, обычно в течение одного-двух рабочих дней.",
     "start.step1": "Мы изучаем проект и отвечаем с первыми мыслями.",
     "start.step2": "Назначаем короткий созвон, чтобы обсудить объём и цели.",
@@ -762,13 +776,20 @@ window.I18N = {
     "nav.contact": "Contacto",
     "nav.cta": "Iniciar un proyecto",
 
-    "hero.title": "Creamos la presencia digital que tu negocio merece.",
+    "hero.eyebrow": "Sitios web · Apps web · E-commerce",
+    "hero.banner1": "Diseño",
+    "hero.banner3": "Desarrollo",
+    "hero.chip1.label": "Sitios simples en",
+    "hero.chip1.value": "1–2 semanas",
+    "hero.chip2.label": "Cada proyecto",
+    "hero.chip2.value": "Mobile-first",
+    "hero.title": "Creamos la <strong>presencia digital</strong> que tu negocio merece.",
     "hero.subtitle": "Sitios web, aplicaciones web y experiencias digitales creadas para negocios modernos.",
     "hero.cta_primary": "Iniciar un proyecto",
     "hero.cta_secondary": "Ver nuestros proyectos",
 
     "value.eyebrow": "Por qué importa",
-    "value.title": "Un sitio web debería ser mucho más que una simple presencia en línea.",
+    "value.title": "Un sitio web debería ser mucho más que una <strong>simple presencia en línea.</strong>",
     "value.item1.title": "Genera confianza",
     "value.item1.desc": "Una presencia pulida y profesional le dice a tus visitantes que tu negocio es legítimo y merece su tiempo.",
     "value.item2.title": "Se ve profesional",
@@ -783,7 +804,7 @@ window.I18N = {
     "value.item6.desc": "Construido para crecer — se pueden añadir nuevas páginas, funciones e integraciones a medida que tu negocio se expande.",
 
     "services.eyebrow": "Qué hacemos",
-    "services.title": "Servicios pensados para tu negocio",
+    "services.title": "<strong>Servicios</strong> pensados para tu negocio",
     "services.01.title": "Desarrollo de sitios web",
     "services.01.desc": "Landing pages, sitios de negocio y corporativos — responsivos desde el principio, con formularios de contacto e integraciones.",
     "services.01.tag1": "Landing pages",
@@ -827,7 +848,7 @@ window.I18N = {
     "services.06.tag4": "Gestión de productos",
 
     "work.eyebrow": "Proyectos destacados",
-    "work.title": "Cinco formas de llevar un negocio en línea",
+    "work.title": "Cinco formas de llevar un <strong>negocio en línea</strong>",
     "work.intro": "Estos cinco proyectos de demostración muestran distintas capacidades técnicas y de negocio. A medida que se completen proyectos reales, se irán reemplazando gradualmente por casos de estudio reales.",
     "work.meta.implemented": "Qué se implementó",
     "work.meta.features": "Funciones clave",
@@ -896,7 +917,7 @@ window.I18N = {
     "work.05.budget": "Desde $1,000",
 
     "process.eyebrow": "Cómo trabajamos",
-    "process.title": "Un proceso claro, de principio a fin",
+    "process.title": "Un <strong>proceso claro</strong>, de principio a fin",
     "process.step1.name": "Descubrir",
     "process.step1.desc": "Hablamos sobre tu negocio, audiencia, objetivos y requisitos.",
     "process.step2.name": "Definir",
@@ -913,7 +934,7 @@ window.I18N = {
     "process.step7.desc": "Soporte continuo y desarrollo futuro, cuando lo necesites.",
 
     "pricing.eyebrow": "Precios",
-    "pricing.title": "Precios claros para empezar",
+    "pricing.title": "<strong>Precios claros</strong> para empezar",
     "pricing.subtitle": "El precio final depende del alcance del proyecto, la funcionalidad y los requisitos — estos son puntos de partida.",
     "pricing.starting_at": "desde",
     "pricing.cta": "Iniciar un proyecto",
@@ -944,13 +965,13 @@ window.I18N = {
     "pricing.addon": "Se pueden añadir animaciones avanzadas a cualquier paquete, con costo aparte desde aproximadamente $100–300+ según la complejidad.",
 
     "about.eyebrow": "Sobre el estudio",
-    "about.title": "Un estudio pequeño, creado para trabajar directamente con negocios reales.",
+    "about.title": "Un estudio pequeño, creado para <strong>trabajar directamente</strong> con negocios reales.",
     "about.p1": "Eric Kramar Studio LLC diseña y crea sitios web, aplicaciones web y experiencias digitales para pequeñas y medianas empresas en todo EE. UU. Trabajamos de cerca con cada cliente — sin gestores de cuenta, sin traspasos, sin procesos innecesarios. Solo un plan claro, un alcance honesto y un sitio construido para realmente funcionar para tu negocio.",
     "about.p2": "El estudio nació para dar a las pequeñas empresas el tipo de presencia digital cuidada y moderna que normalmente se reserva para presupuestos mucho mayores — sin fingir ser una gran agencia para lograrlo.",
     "about.founder_role": "Fundador, Eric Kramar Studio LLC",
 
     "why.eyebrow": "Por qué trabajar con nosotros",
-    "why.title": "Cómo es realmente trabajar con nosotros",
+    "why.title": "Cómo es <strong>realmente trabajar</strong> con nosotros",
     "why.card1.title": "Soluciones a medida",
     "why.card1.desc": "Las soluciones se crean según las necesidades de cada negocio — no una plantilla única para todos.",
     "why.card2.title": "Diseño + desarrollo",
@@ -965,7 +986,7 @@ window.I18N = {
     "why.card6.desc": "Los proyectos se construyen para expandirse a medida que crece tu negocio, no para reconstruirse desde cero.",
 
     "faq.eyebrow": "Preguntas frecuentes",
-    "faq.title": "Preguntas que escuchamos a menudo",
+    "faq.title": "<strong>Preguntas</strong> que escuchamos a menudo",
     "faq.q1.q": "¿Cuánto cuesta un sitio web?",
     "faq.q1.a": "Los sitios de una página comienzan en $300. Los sitios multipágina comienzan en $370 ($300 por la primera página, $70 por cada página adicional). El precio final depende del alcance y la funcionalidad.",
     "faq.q2.q": "¿Cuánto tiempo toma el desarrollo?",
@@ -996,7 +1017,7 @@ window.I18N = {
     "faq.q14.a": "Nos aseguramos de que todo funcione sin problemas después del lanzamiento, y seguimos disponibles para soporte continuo y desarrollo futuro a medida que tu negocio crece.",
 
     "contact.eyebrow": "Ponte en contacto",
-    "contact.title": "¿Tienes un proyecto en mente?<br />Construyamos algo significativo.",
+    "contact.title": "¿Tienes un proyecto en mente?<br />Construyamos algo <strong>significativo.</strong>",
     "contact.cta": "Inicia tu proyecto",
     "contact.location": "Pensilvania, EE. UU.",
 
@@ -1005,7 +1026,7 @@ window.I18N = {
     "footer.terms": "Términos de servicio",
 
     "start.eyebrow": "Iniciar un proyecto",
-    "start.title": "Cuéntanos sobre tu proyecto.",
+    "start.title": "Cuéntanos sobre <strong>tu proyecto.</strong>",
     "start.intro": "Comparte algunos detalles y te responderemos con los próximos pasos — normalmente en uno o dos días hábiles.",
     "start.step1": "Revisamos tu proyecto y respondemos con ideas iniciales.",
     "start.step2": "Programamos una breve llamada para hablar del alcance y los objetivos.",

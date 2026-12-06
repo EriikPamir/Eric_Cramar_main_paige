@@ -16,13 +16,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/variables.css?v=15" />
-<link rel="stylesheet" href="css/base.css?v=15" />
-<link rel="stylesheet" href="css/components.css?v=15" />
-<link rel="stylesheet" href="css/sections.css?v=15" />
-<link rel="stylesheet" href="css/animations.css?v=15" />
+<link rel="stylesheet" href="css/variables.css?v=16" />
+<link rel="stylesheet" href="css/base.css?v=16" />
+<link rel="stylesheet" href="css/components.css?v=16" />
+<link rel="stylesheet" href="css/sections.css?v=16" />
+<link rel="stylesheet" href="css/animations.css?v=16" />
 </head>
 <body>
+<svg class="paper-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="paper-shadow-up" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="-3" stdDeviation="5" style="flood-color: var(--paper-shadow); flood-opacity: var(--paper-shadow-opacity)"/>
+    </filter>
+    <filter id="paper-shadow-down" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" style="flood-color: var(--paper-shadow); flood-opacity: var(--paper-shadow-opacity)"/>
+    </filter>
+    <linearGradient id="pg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-teal-1)"/><stop offset="1" style="stop-color: var(--pg-teal-2)"/></linearGradient>
+    <linearGradient id="pg-teal-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-teal-light-1)"/><stop offset="1" style="stop-color: var(--pg-teal-light-2)"/></linearGradient>
+    <linearGradient id="pg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-coral-1)"/><stop offset="1" style="stop-color: var(--pg-coral-2)"/></linearGradient>
+    <linearGradient id="pg-gray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-gray-1)"/><stop offset="1" style="stop-color: var(--pg-gray-2)"/></linearGradient>
+    <linearGradient id="pg-gray-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-gray-light-1)"/><stop offset="1" style="stop-color: var(--pg-gray-light-2)"/></linearGradient>
+    <linearGradient id="pg-footer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-footer-1)"/><stop offset="1" style="stop-color: var(--pg-footer-2)"/></linearGradient>
+  </defs>
+</svg>
 <a class="skip-link" href="#main" data-i18n="a11y.skip_link">Skip to content</a>
 
 <!-- ==================== NAV ==================== -->
@@ -65,10 +81,10 @@
 
   <!-- ==================== HERO ==================== -->
   <section class="hero" id="home">
-    <div class="hero__glow"></div>
     <div class="container hero__grid">
       <div class="hero__content" data-reveal>
-        <h1 data-i18n="hero.title">We build the digital presence your business deserves.</h1>
+        <span class="eyebrow" data-i18n="hero.eyebrow">Websites · Web apps · E-commerce</span>
+        <h1 data-i18n-html="hero.title">We build the <strong>digital presence</strong> your business deserves.</h1>
         <p class="lead" data-i18n="hero.subtitle">Websites, web applications and digital experiences built for modern businesses.</p>
         <div class="hero__actions">
           <a class="btn btn-primary btn-large" href="start-a-project.html" data-i18n="hero.cta_primary">Start a Project</a>
@@ -76,10 +92,69 @@
         </div>
       </div>
 
+      <!-- Three paper-cut sheets (SVG layers generated, colors from css/variables.css --pg-*) -->
       <div class="hero__stage" data-hero-stage>
-        <div class="hero__mark" data-particle-logo>
-          <img class="particle-img" data-particle-source src="images/Logo.png" alt="" aria-hidden="true" />
-          <canvas class="particle-canvas" data-particle-canvas aria-hidden="true"></canvas>
+        <div class="hero__banners">
+          <div class="paper-banner paper-banner--1">
+            <svg class="paper-art paper-sheet" viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path class="paper-gray-light" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 302.1 C-12.9 305.1 8.3 317.0 22.5 319.7 C36.7 322.3 50.8 322.6 65.0 318.2 C79.2 313.8 93.3 303.0 107.5 293.1 C121.7 283.3 135.8 268.3 150.0 259.1 C164.2 250.0 178.3 241.0 192.5 238.0 C206.7 235.0 220.8 237.4 235.0 241.2 C249.2 244.9 263.3 254.8 277.5 260.3 C291.7 265.8 312.9 271.8 320.0 274.1 L320.0 640.0 Z"/>
+              <path class="paper-teal" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 364.8 C-12.9 367.0 8.3 379.9 22.5 378.0 C36.7 376.2 50.8 362.0 65.0 353.6 C79.2 345.2 93.3 337.7 107.5 327.6 C121.7 317.5 135.8 299.5 150.0 292.8 C164.2 286.1 178.3 282.6 192.5 287.3 C206.7 291.9 220.8 312.9 235.0 320.6 C249.2 328.4 263.3 332.0 277.5 333.8 C291.7 335.5 312.9 331.7 320.0 331.3 L320.0 640.0 Z"/>
+              <path class="paper-gray" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 420.8 C-12.9 420.8 8.3 425.2 22.5 420.7 C36.7 416.2 50.8 403.6 65.0 393.8 C79.2 383.9 93.3 368.8 107.5 361.8 C121.7 354.7 135.8 350.2 150.0 351.3 C164.2 352.5 178.3 361.6 192.5 368.4 C206.7 375.3 220.8 387.9 235.0 392.5 C249.2 397.2 263.3 399.8 277.5 396.5 C291.7 393.1 312.9 376.4 320.0 372.4 L320.0 640.0 Z"/>
+              <path class="paper-coral" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 475.3 C-12.9 471.4 8.3 460.3 22.5 452.4 C36.7 444.4 50.8 435.7 65.0 427.4 C79.2 419.2 93.3 405.9 107.5 402.9 C121.7 400.0 135.8 402.6 150.0 409.6 C164.2 416.7 178.3 438.5 192.5 445.2 C206.7 451.9 220.8 450.8 235.0 449.8 C249.2 448.8 263.3 446.7 277.5 439.2 C291.7 431.8 312.9 410.8 320.0 405.1 L320.0 640.0 Z"/>
+              <path class="paper-teal-light" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 515.6 C-12.9 512.1 8.3 502.5 22.5 494.9 C36.7 487.3 50.8 474.8 65.0 470.2 C79.2 465.6 93.3 464.4 107.5 467.4 C121.7 470.4 135.8 481.4 150.0 488.1 C164.2 494.7 178.3 505.1 192.5 507.6 C206.7 510.0 220.8 507.6 235.0 502.5 C249.2 497.5 263.3 484.5 277.5 477.0 C291.7 469.6 312.9 461.1 320.0 457.9 L320.0 640.0 Z"/>
+              <path class="paper-coral" filter="url(#paper-shadow-up)" d="M150.1 548.0 C151.4 557.6 140.5 573.8 130.8 579.8 C121.1 585.9 105.1 584.2 92.0 584.3 C78.9 584.4 60.6 586.7 52.1 580.7 C43.6 574.6 40.5 558.5 40.9 548.0 C41.4 537.5 46.3 525.0 54.8 517.5 C63.3 510.0 80.6 502.4 92.0 503.2 C103.4 504.1 113.5 515.0 123.2 522.4 C132.9 529.9 148.8 538.4 150.1 548.0 Z"/>
+            </svg>
+            <div class="paper-banner__label"><small>01</small><strong data-i18n="hero.banner1">Design</strong></div>
+          </div>
+          <div class="paper-banner paper-banner--2">
+            <svg class="paper-art paper-sheet" viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path class="paper-gray-light" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -96.8 C-12.9 -85.9 8.3 -51.6 22.5 -31.6 C36.7 -11.5 50.8 7.9 65.0 23.5 C79.2 39.1 93.3 51.1 107.5 62.3 C121.7 73.4 135.8 80.6 150.0 90.6 C164.2 100.6 178.3 109.3 192.5 122.2 C206.7 135.2 220.8 150.5 235.0 168.3 C249.2 186.2 263.3 208.3 277.5 229.4 C291.7 250.4 312.9 283.9 320.0 294.8 L320.0 -40.0 Z"/>
+              <path class="paper-teal" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -107.5 C-12.9 -97.8 8.3 -64.2 22.5 -49.5 C36.7 -34.9 50.8 -29.5 65.0 -19.5 C79.2 -9.4 93.3 1.6 107.5 10.5 C121.7 19.4 135.8 25.4 150.0 33.9 C164.2 42.4 178.3 46.8 192.5 61.4 C206.7 76.1 220.8 101.7 235.0 121.8 C249.2 141.9 263.3 164.5 277.5 181.9 C291.7 199.2 312.9 218.5 320.0 225.9 L320.0 -40.0 Z"/>
+              <path class="paper-coral" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -122.5 C-12.9 -115.8 8.3 -92.7 22.5 -82.2 C36.7 -71.7 50.8 -65.7 65.0 -59.4 C79.2 -53.1 93.3 -50.8 107.5 -44.2 C121.7 -37.6 135.8 -31.0 150.0 -20.0 C164.2 -8.9 178.3 6.2 192.5 21.9 C206.7 37.7 220.8 57.9 235.0 74.5 C249.2 91.1 263.3 108.6 277.5 121.3 C291.7 134.1 312.9 146.1 320.0 151.1 L320.0 -40.0 Z"/>
+              <path class="paper-gray" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -136.1 C-12.9 -132.0 8.3 -117.3 22.5 -111.3 C36.7 -105.3 50.8 -104.1 65.0 -100.0 C79.2 -95.9 93.3 -93.6 107.5 -86.5 C121.7 -79.4 135.8 -69.5 150.0 -57.4 C164.2 -45.2 178.3 -28.2 192.5 -13.9 C206.7 0.4 220.8 17.0 235.0 28.6 C249.2 40.2 263.3 49.3 277.5 55.9 C291.7 62.5 312.9 66.2 320.0 68.3 L320.0 -40.0 Z"/>
+              <path class="paper-teal-light" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -154.1 C-12.9 -152.3 8.3 -145.6 22.5 -142.9 C36.7 -140.1 50.8 -141.2 65.0 -137.7 C79.2 -134.2 93.3 -129.9 107.5 -122.0 C121.7 -114.0 135.8 -101.5 150.0 -89.9 C164.2 -78.4 178.3 -63.3 192.5 -52.8 C206.7 -42.3 220.8 -32.9 235.0 -27.0 C249.2 -21.1 263.3 -19.8 277.5 -17.3 C291.7 -14.7 312.9 -12.6 320.0 -11.7 L320.0 -40.0 Z"/>
+              <path class="paper-gray-light" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 725.1 C-12.9 715.9 8.3 688.8 22.5 670.4 C36.7 652.0 50.8 631.5 65.0 614.7 C79.2 598.0 93.3 582.4 107.5 569.9 C121.7 557.4 135.8 548.5 150.0 539.7 C164.2 530.9 178.3 525.5 192.5 517.2 C206.7 508.8 220.8 501.1 235.0 489.6 C249.2 478.0 263.3 463.9 277.5 448.0 C291.7 432.0 312.9 402.8 320.0 393.8 L320.0 640.0 Z"/>
+              <path class="paper-coral" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 732.0 C-12.9 723.9 8.3 698.6 22.5 683.4 C36.7 668.1 50.8 653.6 65.0 640.3 C79.2 627.0 93.3 612.0 107.5 603.8 C121.7 595.5 135.8 596.1 150.0 591.0 C164.2 585.8 178.3 582.5 192.5 572.7 C206.7 563.0 220.8 546.3 235.0 532.4 C249.2 518.6 263.3 505.3 277.5 489.5 C291.7 473.7 312.9 446.3 320.0 437.6 L320.0 640.0 Z"/>
+              <path class="paper-teal" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 743.7 C-12.9 736.4 8.3 712.2 22.5 699.7 C36.7 687.2 50.8 676.7 65.0 668.9 C79.2 661.1 93.3 657.7 107.5 652.8 C121.7 648.0 135.8 646.2 150.0 640.1 C164.2 633.9 178.3 626.7 192.5 616.2 C206.7 605.6 220.8 590.9 235.0 576.6 C249.2 562.4 263.3 544.6 277.5 530.7 C291.7 516.8 312.9 499.6 320.0 493.3 L320.0 640.0 Z"/>
+              <path class="paper-teal-light" filter="url(#paper-shadow-up)" d="M-20.0 640.0 L-20.0 755.7 C-12.9 750.3 8.3 731.8 22.5 723.7 C36.7 715.6 50.8 711.1 65.0 707.0 C79.2 702.9 93.3 702.8 107.5 699.2 C121.7 695.6 135.8 692.5 150.0 685.3 C164.2 678.2 178.3 667.6 192.5 656.3 C206.7 645.0 220.8 629.6 235.0 617.5 C249.2 605.4 263.3 592.5 277.5 583.7 C291.7 575.0 312.9 568.1 320.0 565.0 L320.0 640.0 Z"/>
+            </svg>
+            <img class="hero__logo" src="images/Logo.png" alt="" aria-hidden="true" />
+          </div>
+          <div class="paper-banner paper-banner--3">
+            <svg class="paper-art paper-sheet" viewBox="0 0 300 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+              <path class="paper-gray-light" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 249.8 C-12.9 254.4 8.3 271.7 22.5 277.0 C36.7 282.3 50.8 284.1 65.0 281.6 C79.2 279.2 93.3 269.3 107.5 262.1 C121.7 254.9 135.8 242.9 150.0 238.2 C164.2 233.4 178.3 230.8 192.5 233.6 C206.7 236.3 220.8 246.2 235.0 254.8 C249.2 263.5 263.3 277.9 277.5 285.7 C291.7 293.4 312.9 298.7 320.0 301.3 L320.0 -40.0 Z"/>
+              <path class="paper-teal-light" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 228.7 C-12.9 231.2 8.3 244.3 22.5 244.1 C36.7 243.9 50.8 233.2 65.0 227.4 C79.2 221.6 93.3 216.0 107.5 209.3 C121.7 202.5 135.8 188.0 150.0 186.9 C164.2 185.8 178.3 193.9 192.5 202.5 C206.7 211.2 220.8 231.0 235.0 239.0 C249.2 247.0 263.3 248.6 277.5 250.5 C291.7 252.5 312.9 250.5 320.0 250.5 L320.0 -40.0 Z"/>
+              <path class="paper-teal" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 194.9 C-12.9 195.3 8.3 200.8 22.5 197.4 C36.7 194.0 50.8 182.1 65.0 174.4 C79.2 166.7 93.3 154.7 107.5 151.2 C121.7 147.6 135.8 148.4 150.0 153.2 C164.2 158.0 178.3 171.3 192.5 180.0 C206.7 188.6 220.8 201.1 235.0 205.1 C249.2 209.1 263.3 208.3 277.5 204.0 C291.7 199.8 312.9 183.5 320.0 179.4 L320.0 -40.0 Z"/>
+              <path class="paper-gray" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 158.8 C-12.9 155.8 8.3 146.8 22.5 141.0 C36.7 135.1 50.8 129.2 65.0 123.8 C79.2 118.3 93.3 107.9 107.5 108.2 C121.7 108.5 135.8 117.9 150.0 125.6 C164.2 133.3 178.3 149.4 192.5 154.3 C206.7 159.2 220.8 156.7 235.0 155.0 C249.2 153.3 263.3 150.9 277.5 144.3 C291.7 137.6 312.9 120.1 320.0 115.3 L320.0 -40.0 Z"/>
+              <path class="paper-coral" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 116.4 C-12.9 113.1 8.3 103.3 22.5 96.6 C36.7 89.9 50.8 79.0 65.0 76.1 C79.2 73.2 93.3 75.0 107.5 79.4 C121.7 83.8 135.8 96.1 150.0 102.5 C164.2 108.9 178.3 117.1 192.5 117.9 C206.7 118.6 220.8 112.9 235.0 107.1 C249.2 101.2 263.3 88.4 277.5 83.0 C291.7 77.6 312.9 75.9 320.0 74.5 L320.0 -40.0 Z"/>
+              <path class="paper-teal-light" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 70.0 C-12.9 66.5 8.3 54.2 22.5 49.1 C36.7 43.9 50.8 38.6 65.0 39.1 C79.2 39.5 93.3 46.7 107.5 51.9 C121.7 57.1 135.8 67.2 150.0 70.2 C164.2 73.2 178.3 73.1 192.5 69.8 C206.7 66.4 220.8 55.9 235.0 50.2 C249.2 44.5 263.3 36.6 277.5 35.6 C291.7 34.5 312.9 42.4 320.0 43.7 L320.0 -40.0 Z"/>
+            </svg>
+            <div class="paper-banner__label"><small>02</small><strong data-i18n="hero.banner3">Build</strong></div>
+          </div>
+        </div>
+        <span class="hero__sun" aria-hidden="true"></span>
+
+        <div class="hero-chip hero-chip--a">
+          <span class="hero-chip__label" data-i18n="hero.chip1.label">Simple sites launch in</span>
+          <span class="hero-chip__value" data-i18n="hero.chip1.value">1–2 weeks</span>
+          <svg class="hero-chip__spark" viewBox="0 0 140 34" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f26a1f" stop-opacity="0.35"/>
+                <stop offset="1" stop-color="#f26a1f" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 26 C14 24 22 28 34 22 S56 12 70 16 S92 26 106 14 S128 4 140 6 L140 34 L0 34 Z" fill="url(#spark-fill)"/>
+            <path d="M0 26 C14 24 22 28 34 22 S56 12 70 16 S92 26 106 14 S128 4 140 6" fill="none" stroke="#f26a1f" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </div>
+
+        <div class="hero-chip hero-chip--b">
+          <span class="hero-chip__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg></span>
+          <span>
+            <span class="hero-chip__label" data-i18n="hero.chip2.label">Every project</span>
+            <span class="hero-chip__value" data-i18n="hero.chip2.value">Mobile-first</span>
+          </span>
         </div>
       </div>
     </div>
@@ -90,36 +165,36 @@
     <div class="container">
       <div class="section-header" data-reveal>
         <span class="eyebrow" data-i18n="value.eyebrow">Why it matters</span>
-        <h2 data-i18n="value.title">A website should do more than simply exist online.</h2>
+        <h2 data-i18n-html="value.title">A website should do more than <strong>simply exist online.</strong></h2>
       </div>
 
       <div class="value-list" data-reveal-group>
-        <div class="value-list__item" data-reveal-child>
+        <div class="value-list__item card card-glow glow-orange" data-reveal-child>
           <span class="index">01</span>
           <h3 data-i18n="value.item1.title">Build trust</h3>
           <p data-i18n="value.item1.desc">A polished, professional presence tells visitors your business is legitimate and worth their time.</p>
         </div>
-        <div class="value-list__item" data-reveal-child>
+        <div class="value-list__item card card-glow glow-teal" data-reveal-child>
           <span class="index">02</span>
           <h3 data-i18n="value.item2.title">Look professional</h3>
           <p data-i18n="value.item2.desc">Your site is often the first impression — it should present your business the way you actually run it.</p>
         </div>
-        <div class="value-list__item" data-reveal-child>
+        <div class="value-list__item card card-glow glow-coral" data-reveal-child>
           <span class="index">03</span>
           <h3 data-i18n="value.item3.title">Work on mobile</h3>
           <p data-i18n="value.item3.desc">Most visitors arrive on a phone. A great mobile experience isn't optional — it's the baseline.</p>
         </div>
-        <div class="value-list__item" data-reveal-child>
+        <div class="value-list__item card card-glow glow-teal" data-reveal-child>
           <span class="index">04</span>
           <h3 data-i18n="value.item4.title">Generate customers</h3>
           <p data-i18n="value.item4.desc">A good site actively turns visitors into inquiries, bookings and sales — not just a digital brochure.</p>
         </div>
-        <div class="value-list__item" data-reveal-child>
+        <div class="value-list__item card card-glow glow-coral" data-reveal-child>
           <span class="index">05</span>
           <h3 data-i18n="value.item5.title">Be fast &amp; easy</h3>
           <p data-i18n="value.item5.desc">Speed and clarity keep people on the page. Slow, confusing sites lose customers before they convert.</p>
         </div>
-        <div class="value-list__item" data-reveal-child>
+        <div class="value-list__item card card-glow glow-orange" data-reveal-child>
           <span class="index">06</span>
           <h3 data-i18n="value.item6.title">Scale with you</h3>
           <p data-i18n="value.item6.desc">Built to grow — new pages, features and integrations can be added as your business expands.</p>
@@ -133,106 +208,109 @@
     <div class="container">
       <div class="section-header" data-reveal>
         <span class="eyebrow" data-i18n="services.eyebrow">What we do</span>
-        <h2 data-i18n="services.title">Services built around your business</h2>
+        <h2 data-i18n-html="services.title"><strong>Services</strong> built around your business</h2>
       </div>
 
-      <div class="service-row" data-reveal>
-        <div class="service-row__label">
-          <span class="index">01</span>
-          <h3 data-i18n="services.01.title">Website Development</h3>
-        </div>
-        <div class="service-row__body">
-          <p class="lead" data-i18n="services.01.desc">Landing pages, business and corporate websites — built responsive from the ground up, with contact forms and the integrations you need.</p>
-          <div class="service-row__tags">
-            <span class="chip" data-i18n="services.01.tag1">Landing Pages</span>
-            <span class="chip" data-i18n="services.01.tag2">Business Websites</span>
-            <span class="chip" data-i18n="services.01.tag3">Corporate Websites</span>
-            <span class="chip" data-i18n="services.01.tag4">Responsive</span>
-            <span class="chip" data-i18n="services.01.tag5">Contact Forms</span>
-            <span class="chip" data-i18n="services.01.tag6">Integrations</span>
+      <div class="service-grid">
+
+        <div class="service-row" data-reveal>
+          <div class="service-row__label">
+            <span class="index">01</span>
+            <h3 data-i18n="services.01.title">Website Development</h3>
+          </div>
+          <div class="service-row__body">
+            <p class="lead" data-i18n="services.01.desc">Landing pages, business and corporate websites — built responsive from the ground up, with contact forms and the integrations you need.</p>
+            <div class="service-row__tags">
+              <span class="chip" data-i18n="services.01.tag1">Landing Pages</span>
+              <span class="chip" data-i18n="services.01.tag2">Business Websites</span>
+              <span class="chip" data-i18n="services.01.tag3">Corporate Websites</span>
+              <span class="chip" data-i18n="services.01.tag4">Responsive</span>
+              <span class="chip" data-i18n="services.01.tag5">Contact Forms</span>
+              <span class="chip" data-i18n="services.01.tag6">Integrations</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="service-row" data-reveal>
-        <div class="service-row__label">
-          <span class="index">02</span>
-          <h3 data-i18n="services.02.title">Web Applications</h3>
-        </div>
-        <div class="service-row__body">
-          <p class="lead" data-i18n="services.02.desc">Dashboards, customer portals and internal tools with real authentication, databases and API integrations behind them.</p>
-          <div class="service-row__tags">
-            <span class="chip" data-i18n="services.02.tag1">Dashboards</span>
-            <span class="chip" data-i18n="services.02.tag2">Customer Portals</span>
-            <span class="chip" data-i18n="services.02.tag3">Internal Tools</span>
-            <span class="chip" data-i18n="services.02.tag4">Authentication</span>
-            <span class="chip" data-i18n="services.02.tag5">Databases</span>
-            <span class="chip" data-i18n="services.02.tag6">API Integrations</span>
+        <div class="service-row" data-reveal>
+          <div class="service-row__label">
+            <span class="index">02</span>
+            <h3 data-i18n="services.02.title">Web Applications</h3>
+          </div>
+          <div class="service-row__body">
+            <p class="lead" data-i18n="services.02.desc">Dashboards, customer portals and internal tools with real authentication, databases and API integrations behind them.</p>
+            <div class="service-row__tags">
+              <span class="chip" data-i18n="services.02.tag1">Dashboards</span>
+              <span class="chip" data-i18n="services.02.tag2">Customer Portals</span>
+              <span class="chip" data-i18n="services.02.tag3">Internal Tools</span>
+              <span class="chip" data-i18n="services.02.tag4">Authentication</span>
+              <span class="chip" data-i18n="services.02.tag5">Databases</span>
+              <span class="chip" data-i18n="services.02.tag6">API Integrations</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="service-row" data-reveal>
-        <div class="service-row__label">
-          <span class="index">03</span>
-          <h3 data-i18n="services.03.title">UI/UX Design</h3>
-        </div>
-        <div class="service-row__body">
-          <p class="lead" data-i18n="services.03.desc">Structure, interface design and user journeys — worked out for desktop and mobile with real prototypes before a line of code is written.</p>
-          <div class="service-row__tags">
-            <span class="chip" data-i18n="services.03.tag1">Site Structure</span>
-            <span class="chip" data-i18n="services.03.tag2">Interface Design</span>
-            <span class="chip" data-i18n="services.03.tag3">User Journeys</span>
-            <span class="chip" data-i18n="services.03.tag4">Prototypes</span>
+        <div class="service-row" data-reveal>
+          <div class="service-row__label">
+            <span class="index">03</span>
+            <h3 data-i18n="services.03.title">UI/UX Design</h3>
+          </div>
+          <div class="service-row__body">
+            <p class="lead" data-i18n="services.03.desc">Structure, interface design and user journeys — worked out for desktop and mobile with real prototypes before a line of code is written.</p>
+            <div class="service-row__tags">
+              <span class="chip" data-i18n="services.03.tag1">Site Structure</span>
+              <span class="chip" data-i18n="services.03.tag2">Interface Design</span>
+              <span class="chip" data-i18n="services.03.tag3">User Journeys</span>
+              <span class="chip" data-i18n="services.03.tag4">Prototypes</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="service-row" data-reveal>
-        <div class="service-row__label">
-          <span class="index">04</span>
-          <h3 data-i18n="services.04.title">Branding</h3>
-        </div>
-        <div class="service-row__body">
-          <p class="lead" data-i18n="services.04.desc">Logo, color system and typography — a basic visual identity your website (and everything else) can stand on.</p>
-          <div class="service-row__tags">
-            <span class="chip" data-i18n="services.04.tag1">Logo</span>
-            <span class="chip" data-i18n="services.04.tag2">Color System</span>
-            <span class="chip" data-i18n="services.04.tag3">Typography</span>
-            <span class="chip" data-i18n="services.04.tag4">Visual Identity</span>
+        <div class="service-row" data-reveal>
+          <div class="service-row__label">
+            <span class="index">04</span>
+            <h3 data-i18n="services.04.title">Branding</h3>
+          </div>
+          <div class="service-row__body">
+            <p class="lead" data-i18n="services.04.desc">Logo, color system and typography — a basic visual identity your website (and everything else) can stand on.</p>
+            <div class="service-row__tags">
+              <span class="chip" data-i18n="services.04.tag1">Logo</span>
+              <span class="chip" data-i18n="services.04.tag2">Color System</span>
+              <span class="chip" data-i18n="services.04.tag3">Typography</span>
+              <span class="chip" data-i18n="services.04.tag4">Visual Identity</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="service-row" data-reveal>
-        <div class="service-row__label">
-          <span class="index">05</span>
-          <h3 data-i18n="services.05.title">AI Integration</h3>
-        </div>
-        <div class="service-row__body">
-          <p class="lead" data-i18n="services.05.desc">An AI chatbot grounded on your own company information — answering customer questions, qualifying leads and automating the repetitive stuff.</p>
-          <div class="service-row__tags">
-            <span class="chip" data-i18n="services.05.tag1">AI Chatbot</span>
-            <span class="chip" data-i18n="services.05.tag2">Customer Q&amp;A</span>
-            <span class="chip" data-i18n="services.05.tag3">Lead Qualification</span>
-            <span class="chip" data-i18n="services.05.tag4">Automation</span>
-            <span class="chip" data-i18n="services.05.tag5">Custom AI</span>
+        <div class="service-row" data-reveal>
+          <div class="service-row__label">
+            <span class="index">05</span>
+            <h3 data-i18n="services.05.title">AI Integration</h3>
+          </div>
+          <div class="service-row__body">
+            <p class="lead" data-i18n="services.05.desc">An AI chatbot grounded on your own company information — answering customer questions, qualifying leads and automating the repetitive stuff.</p>
+            <div class="service-row__tags">
+              <span class="chip" data-i18n="services.05.tag1">AI Chatbot</span>
+              <span class="chip" data-i18n="services.05.tag2">Customer Q&amp;A</span>
+              <span class="chip" data-i18n="services.05.tag3">Lead Qualification</span>
+              <span class="chip" data-i18n="services.05.tag4">Automation</span>
+              <span class="chip" data-i18n="services.05.tag5">Custom AI</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="service-row" data-reveal>
-        <div class="service-row__label">
-          <span class="index">06</span>
-          <h3 data-i18n="services.06.title">E-commerce</h3>
-        </div>
-        <div class="service-row__body">
-          <p class="lead" data-i18n="services.06.desc">A full storefront — product catalog, cart, checkout and payments — with product management that doesn't require a developer to update.</p>
-          <div class="service-row__tags">
-            <span class="chip" data-i18n="services.06.tag1">Product Catalog</span>
-            <span class="chip" data-i18n="services.06.tag2">Cart &amp; Checkout</span>
-            <span class="chip" data-i18n="services.06.tag3">Payments</span>
-            <span class="chip" data-i18n="services.06.tag4">Product Management</span>
+        <div class="service-row" data-reveal>
+          <div class="service-row__label">
+            <span class="index">06</span>
+            <h3 data-i18n="services.06.title">E-commerce</h3>
+          </div>
+          <div class="service-row__body">
+            <p class="lead" data-i18n="services.06.desc">A full storefront — product catalog, cart, checkout and payments — with product management that doesn't require a developer to update.</p>
+            <div class="service-row__tags">
+              <span class="chip" data-i18n="services.06.tag1">Product Catalog</span>
+              <span class="chip" data-i18n="services.06.tag2">Cart &amp; Checkout</span>
+              <span class="chip" data-i18n="services.06.tag3">Payments</span>
+              <span class="chip" data-i18n="services.06.tag4">Product Management</span>
+            </div>
           </div>
         </div>
       </div>
@@ -244,7 +322,7 @@
     <div class="container" style="padding-top: var(--space-section)">
       <div class="section-header" data-reveal>
         <span class="eyebrow" data-i18n="work.eyebrow">Selected work</span>
-        <h2 data-i18n="work.title">Five ways we bring a business online</h2>
+        <h2 data-i18n-html="work.title">Five ways we bring a <strong>business online</strong></h2>
         <p class="lead" data-i18n="work.intro">These five demonstration projects showcase different technical and business capabilities. As real client work is completed, they'll gradually be replaced by real case studies.</p>
       </div>
     </div>
@@ -252,7 +330,7 @@
     <!-- 01 — Luxury / 3D Product -->
     <article class="work-tile" data-reveal>
       <div class="container work-tile__grid">
-        <div class="work-tile__visual" style="background:#0b0b0c">
+        <div class="work-tile__visual work-tile__visual--orange">
           <div class="cube-stage" data-cursor-cube>
             <div class="cube">
               <div class="cube__face cube__face--front"></div>
@@ -291,17 +369,21 @@
     </article>
 
     <!-- 02 — Professional Business -->
-    <article class="work-tile section-alt" data-reveal>
+    <article class="work-tile" data-reveal>
       <div class="container work-tile__grid">
-        <div class="work-tile__visual" style="background:var(--color-bg)">
-          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="300" fill="#f5f5f7"/>
-            <rect x="60" y="60" width="280" height="14" rx="7" fill="#1d1d1f"/>
-            <rect x="60" y="90" width="180" height="10" rx="5" fill="#c7c7cc"/>
-            <rect x="60" y="140" width="120" height="70" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
-            <rect x="200" y="140" width="120" height="70" rx="10" fill="#ffffff" stroke="#e5e5ea"/>
-            <rect x="60" y="160" width="80" height="8" rx="4" fill="#0a7cff"/>
-            <rect x="200" y="160" width="80" height="8" rx="4" fill="#0a7cff"/>
+        <div class="work-tile__visual work-tile__visual--teal">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <rect x="60" y="62" width="280" height="14" rx="7" class="mock-ink"/>
+            <rect x="60" y="90" width="180" height="10" rx="5" class="mock-muted"/>
+            <rect x="60" y="130" width="130" height="96" rx="16" class="mock-card"/>
+            <rect x="210" y="130" width="130" height="96" rx="16" class="mock-card"/>
+            <rect x="78" y="150" width="56" height="8" rx="4" class="mock-teal"/>
+            <rect x="78" y="168" width="90" height="6" rx="3" class="mock-muted"/>
+            <rect x="78" y="182" width="70" height="6" rx="3" class="mock-muted"/>
+            <rect x="228" y="150" width="56" height="8" rx="4" class="mock-orange"/>
+            <rect x="228" y="168" width="90" height="6" rx="3" class="mock-muted"/>
+            <rect x="228" y="182" width="70" height="6" rx="3" class="mock-muted"/>
+            <rect x="60" y="244" width="104" height="22" rx="11" class="mock-coral"/>
           </svg>
         </div>
         <div class="work-tile__body">
@@ -333,15 +415,14 @@
     <!-- 03 — E-commerce -->
     <article class="work-tile" data-reveal>
       <div class="container work-tile__grid">
-        <div class="work-tile__visual" style="background:var(--color-bg-alt)">
+        <div class="work-tile__visual work-tile__visual--coral">
           <svg class="ecom-grid" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-            <rect width="400" height="300" fill="#ffffff"/>
-            <g class="ecom-tile ecom-tile--1"><rect class="ecom-swatch" x="50" y="50" width="90" height="90" rx="12" style="--swatch-color:#0a7cff"/></g>
-            <g class="ecom-tile ecom-tile--2"><rect class="ecom-swatch" x="155" y="50" width="90" height="90" rx="12" style="--swatch-color:#f472b6"/></g>
-            <g class="ecom-tile ecom-tile--3"><rect class="ecom-swatch" x="260" y="50" width="90" height="90" rx="12" style="--swatch-color:#22d3ee"/></g>
-            <g class="ecom-tile ecom-tile--4"><rect class="ecom-swatch" x="50" y="160" width="90" height="90" rx="12" style="--swatch-color:#8b5cf6"/></g>
-            <g class="ecom-tile ecom-tile--5"><rect class="ecom-swatch" x="155" y="160" width="90" height="90" rx="12" style="--swatch-color:#f5a524"/></g>
-            <g class="ecom-tile ecom-tile--6"><rect class="ecom-swatch" x="260" y="160" width="90" height="90" rx="12" style="--swatch-color:#34d399"/></g>
+            <g class="ecom-tile ecom-tile--1"><rect class="ecom-swatch" x="50" y="50" width="90" height="90" rx="12" style="--swatch-color:#2fb5a9"/></g>
+            <g class="ecom-tile ecom-tile--2"><rect class="ecom-swatch" x="155" y="50" width="90" height="90" rx="12" style="--swatch-color:#f0736a"/></g>
+            <g class="ecom-tile ecom-tile--3"><rect class="ecom-swatch" x="260" y="50" width="90" height="90" rx="12" style="--swatch-color:#f26a1f"/></g>
+            <g class="ecom-tile ecom-tile--4"><rect class="ecom-swatch" x="50" y="160" width="90" height="90" rx="12" style="--swatch-color:#8fdcd2"/></g>
+            <g class="ecom-tile ecom-tile--5"><rect class="ecom-swatch" x="155" y="160" width="90" height="90" rx="12" style="--swatch-color:#ffa166"/></g>
+            <g class="ecom-tile ecom-tile--6"><rect class="ecom-swatch" x="260" y="160" width="90" height="90" rx="12" style="--swatch-color:#a19b95"/></g>
           </svg>
         </div>
         <div class="work-tile__body">
@@ -371,29 +452,28 @@
     </article>
 
     <!-- 04 — Restaurant -->
-    <article class="work-tile section-alt" data-reveal>
+    <article class="work-tile" data-reveal>
       <div class="container work-tile__grid">
-        <div class="work-tile__visual" style="background:#18181a">
+        <div class="work-tile__visual work-tile__visual--night">
           <svg class="rest-icon" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
             <defs>
               <radialGradient id="g4" cx="50%" cy="45%" r="60%">
-                <stop offset="0%" stop-color="#0a7cff" stop-opacity="0.55"/>
-                <stop offset="100%" stop-color="#18181a" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#f26a1f" stop-opacity="0.6"/>
+                <stop offset="100%" stop-color="#f26a1f" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <rect width="400" height="300" fill="#18181a"/>
             <circle class="rest-icon__glow" cx="200" cy="150" r="90" fill="url(#g4)"/>
             <g class="rest-icon__plate">
-              <circle cx="200" cy="150" r="70" fill="none" stroke="#f5f5f7" stroke-opacity="0.25" stroke-width="2"/>
-              <circle cx="200" cy="150" r="40" fill="none" stroke="#f5f5f7" stroke-opacity="0.4" stroke-width="2"/>
+              <circle cx="200" cy="150" r="70" fill="none" stroke="#f3efeb" stroke-opacity="0.25" stroke-width="2"/>
+              <circle cx="200" cy="150" r="40" fill="none" stroke="#f3efeb" stroke-opacity="0.4" stroke-width="2"/>
             </g>
-            <g class="rest-icon__fork" stroke="#f5f5f7" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" fill="none">
+            <g class="rest-icon__fork" stroke="#f3efeb" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" fill="none">
               <line x1="140" y1="112" x2="140" y2="188"/>
               <line x1="132" y1="112" x2="132" y2="132"/>
               <line x1="140" y1="112" x2="140" y2="132"/>
               <line x1="148" y1="112" x2="148" y2="132"/>
             </g>
-            <g class="rest-icon__knife" stroke="#f5f5f7" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" fill="none">
+            <g class="rest-icon__knife" stroke="#f3efeb" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" fill="none">
               <line x1="260" y1="112" x2="260" y2="188"/>
               <path d="M255 112 Q260 128 265 112" fill="none"/>
             </g>
@@ -428,7 +508,7 @@
     <!-- 05 — AI / Technology -->
     <article class="work-tile" data-reveal>
       <div class="container work-tile__grid">
-        <div class="work-tile__visual" style="background:#0b0b0c">
+        <div class="work-tile__visual work-tile__visual--teal">
           <canvas class="node-network-canvas" data-node-network aria-hidden="true"></canvas>
         </div>
         <div class="work-tile__body">
@@ -463,7 +543,7 @@
     <div class="container">
       <div class="section-header" data-reveal>
         <span class="eyebrow" data-i18n="process.eyebrow">How we work</span>
-        <h2 data-i18n="process.title">A clear process, start to finish</h2>
+        <h2 data-i18n-html="process.title">A <strong>clear process</strong>, start to finish</h2>
       </div>
 
       <div class="process-track" data-process-track>
@@ -520,7 +600,7 @@
     <div class="container">
       <div class="section-header center" data-reveal>
         <span class="eyebrow" data-i18n="pricing.eyebrow">Pricing</span>
-        <h2 data-i18n="pricing.title">Straightforward pricing to start</h2>
+        <h2 data-i18n-html="pricing.title"><strong>Straightforward pricing</strong> to start</h2>
         <p class="lead" data-i18n="pricing.subtitle">Final pricing depends on project scope, functionality and requirements — these are starting points.</p>
       </div>
 
@@ -583,12 +663,18 @@
   <section class="section" id="about">
     <div class="container about-grid">
       <div class="about-portrait" data-reveal data-particle-logo>
+        <svg class="paper-art paper-about" viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+          <path class="paper-gray-light" filter="url(#paper-shadow-up)" d="M-20.0 440.0 L-20.0 267.1 C-12.9 269.1 8.3 278.3 22.5 279.5 C36.7 280.8 50.8 279.0 65.0 274.5 C79.2 270.0 93.3 260.2 107.5 252.7 C121.7 245.2 135.8 234.7 150.0 229.6 C164.2 224.4 178.3 221.4 192.5 221.9 C206.7 222.4 220.8 228.2 235.0 232.6 C249.2 237.1 263.3 245.4 277.5 248.6 C291.7 251.8 312.9 251.3 320.0 251.8 L320.0 440.0 Z"/>
+          <path class="paper-teal" filter="url(#paper-shadow-up)" d="M-20.0 440.0 L-20.0 308.8 C-12.9 309.5 8.3 314.9 22.5 312.5 C36.7 310.2 50.8 300.7 65.0 294.8 C79.2 289.0 93.3 283.6 107.5 277.4 C121.7 271.1 135.8 258.9 150.0 257.3 C164.2 255.6 178.3 262.2 192.5 267.6 C206.7 272.9 220.8 285.4 235.0 289.4 C249.2 293.3 263.3 292.0 277.5 291.4 C291.7 290.9 312.9 287.0 320.0 286.1 L320.0 440.0 Z"/>
+          <path class="paper-coral" filter="url(#paper-shadow-up)" d="M-20.0 440.0 L-20.0 340.5 C-12.9 340.0 8.3 341.6 22.5 337.8 C36.7 334.1 50.8 324.3 65.0 318.0 C79.2 311.7 93.3 302.9 107.5 300.1 C121.7 297.3 135.8 298.1 150.0 301.2 C164.2 304.3 178.3 313.4 192.5 318.7 C206.7 324.0 220.8 331.5 235.0 333.0 C249.2 334.5 263.3 332.1 277.5 327.8 C291.7 323.5 312.9 310.5 320.0 307.0 L320.0 440.0 Z"/>
+          <path class="paper-teal-light" filter="url(#paper-shadow-up)" d="M-20.0 440.0 L-20.0 368.0 C-12.9 366.5 8.3 363.3 22.5 359.0 C36.7 354.7 50.8 346.0 65.0 342.2 C79.2 338.4 93.3 335.4 107.5 336.3 C121.7 337.3 135.8 343.3 150.0 347.9 C164.2 352.6 178.3 361.0 192.5 364.1 C206.7 367.2 220.8 368.6 235.0 366.7 C249.2 364.9 263.3 357.7 277.5 353.0 C291.7 348.2 312.9 340.6 320.0 338.1 L320.0 440.0 Z"/>
+        </svg>
         <img class="particle-img" data-particle-source src="images/Logo.png" alt="" aria-hidden="true" />
         <canvas class="particle-canvas" data-particle-canvas aria-hidden="true"></canvas>
       </div>
       <div data-reveal>
         <span class="eyebrow" data-i18n="about.eyebrow">About the studio</span>
-        <h2 data-i18n="about.title">A small studio, built for direct work with real businesses.</h2>
+        <h2 data-i18n-html="about.title">A small studio, built for <strong>direct work</strong> with real businesses.</h2>
         <p class="lead" data-i18n="about.p1">Eric Kramar Studio LLC designs and builds websites, web applications and digital experiences for small and medium businesses across the US. We work closely with each client — no account managers, no hand-offs, no bloated process. Just a clear plan, honest scope, and a site built to actually perform for your business.</p>
         <p class="lead" data-i18n="about.p2">The studio was started to give small businesses the kind of thoughtful, modern digital presence that's usually reserved for much bigger budgets — without pretending to be a big agency to do it.</p>
         <div class="about-founder">
@@ -604,7 +690,7 @@
     <div class="container">
       <div class="section-header" data-reveal>
         <span class="eyebrow" data-i18n="why.eyebrow">Why work with us</span>
-        <h2 data-i18n="why.title">What working with us actually looks like</h2>
+        <h2 data-i18n-html="why.title">What working with us <strong>actually looks like</strong></h2>
       </div>
       <div class="why-grid" data-reveal-group>
         <div class="why-card" data-reveal-child>
@@ -637,10 +723,10 @@
 
   <!-- ==================== FAQ ==================== -->
   <section class="section" id="faq">
-    <div class="container">
+    <div class="container faq-layout">
       <div class="section-header" data-reveal>
         <span class="eyebrow" data-i18n="faq.eyebrow">FAQ</span>
-        <h2 data-i18n="faq.title">Questions we hear a lot</h2>
+        <h2 data-i18n-html="faq.title"><strong>Questions</strong> we hear a lot</h2>
       </div>
 
       <div class="faq-list" data-reveal>
@@ -747,37 +833,63 @@
   </section>
 
   <!-- ==================== CONTACT / FINAL CTA ==================== -->
-  <section class="final-cta section-dark" id="contact">
-    <div class="container final-cta__inner" data-reveal>
-      <span class="eyebrow" data-i18n="contact.eyebrow">Get in touch</span>
-      <h2 data-i18n-html="contact.title">Have a project in mind?<br />Let's build something meaningful.</h2>
-      <div class="final-cta__actions">
-        <a class="btn btn-primary btn-large" href="start-a-project.html" data-i18n="contact.cta">Start Your Project</a>
-      </div>
+  <section class="section final-cta" id="contact">
+    <div class="container">
+      <div class="final-cta__card" data-reveal>
+        <svg class="paper-art paper-corner paper-corner--tr" viewBox="0 0 520 300" preserveAspectRatio="xMaxYMin meet" aria-hidden="true" focusable="false">
+          <path class="paper-gray-light" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -165.5 C-8.3 -153.7 26.7 -116.6 50.0 -94.5 C73.3 -72.4 96.7 -51.6 120.0 -33.1 C143.3 -14.6 166.7 1.0 190.0 16.5 C213.3 31.9 236.7 44.7 260.0 59.7 C283.3 74.7 306.7 89.0 330.0 106.5 C353.3 123.9 376.7 143.2 400.0 164.3 C423.3 185.5 446.7 209.7 470.0 233.3 C493.3 256.8 528.3 293.7 540.0 305.8 L540.0 -40.0 Z"/>
+          <path class="paper-teal" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -176.8 C-8.3 -167.1 26.7 -135.3 50.0 -119.0 C73.3 -102.8 96.7 -93.2 120.0 -79.1 C143.3 -65.0 166.7 -48.1 190.0 -34.5 C213.3 -20.9 236.7 -10.5 260.0 2.6 C283.3 15.6 306.7 25.5 330.0 43.8 C353.3 62.1 376.7 89.8 400.0 112.4 C423.3 135.1 446.7 159.7 470.0 179.7 C493.3 199.7 528.3 223.5 540.0 232.3 L540.0 -40.0 Z"/>
+          <path class="paper-coral" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -198.9 C-8.3 -191.4 26.7 -166.7 50.0 -153.5 C73.3 -140.3 96.7 -130.6 120.0 -119.9 C143.3 -109.3 166.7 -101.0 190.0 -89.5 C213.3 -78.0 236.7 -66.0 260.0 -51.0 C283.3 -36.0 306.7 -17.9 330.0 0.4 C353.3 18.8 376.7 40.2 400.0 59.1 C423.3 77.9 446.7 97.4 470.0 113.5 C493.3 129.6 528.3 148.7 540.0 155.7 L540.0 -40.0 Z"/>
+          <path class="paper-gray" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -215.8 C-8.3 -210.5 26.7 -193.3 50.0 -184.0 C73.3 -174.8 96.7 -168.8 120.0 -160.2 C143.3 -151.5 166.7 -143.6 190.0 -132.1 C213.3 -120.7 236.7 -106.7 260.0 -91.5 C283.3 -76.2 306.7 -57.4 330.0 -40.8 C353.3 -24.1 376.7 -6.0 400.0 8.6 C423.3 23.1 446.7 35.7 470.0 46.4 C493.3 57.1 528.3 68.2 540.0 72.6 L540.0 -40.0 Z"/>
+          <path class="paper-teal-light" filter="url(#paper-shadow-down)" d="M-20.0 -40.0 L-20.0 -236.2 C-8.3 -232.9 26.7 -222.6 50.0 -216.3 C73.3 -209.9 96.7 -205.7 120.0 -197.9 C143.3 -190.0 166.7 -180.8 190.0 -169.1 C213.3 -157.5 236.7 -142.2 260.0 -128.0 C283.3 -113.8 306.7 -97.1 330.0 -84.0 C353.3 -70.9 376.7 -58.9 400.0 -49.5 C423.3 -40.1 446.7 -34.4 470.0 -27.8 C493.3 -21.3 528.3 -13.2 540.0 -10.2 L540.0 -40.0 Z"/>
+        </svg>
+        <svg class="paper-art paper-corner paper-corner--bl" viewBox="0 0 520 300" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false">
+          <path class="paper-gray-light" filter="url(#paper-shadow-up)" d="M-20.0 340.0 L-20.0 61.5 C-8.3 69.5 26.7 94.6 50.0 109.6 C73.3 124.6 96.7 136.9 120.0 151.5 C143.3 166.0 166.7 180.0 190.0 197.0 C213.3 214.0 236.7 232.9 260.0 253.6 C283.3 274.3 306.7 298.1 330.0 321.3 C353.3 344.4 376.7 369.8 400.0 392.5 C423.3 415.2 446.7 437.7 470.0 457.3 C493.3 477.0 528.3 501.4 540.0 510.3 L540.0 340.0 Z"/>
+          <path class="paper-coral" filter="url(#paper-shadow-up)" d="M-20.0 340.0 L-20.0 86.9 C-8.3 93.1 26.7 110.3 50.0 124.0 C73.3 137.6 96.7 154.5 120.0 168.8 C143.3 183.0 166.7 192.8 190.0 209.4 C213.3 226.0 236.7 246.0 260.0 268.3 C283.3 290.6 306.7 321.3 330.0 343.1 C353.3 364.8 376.7 381.7 400.0 398.5 C423.3 415.4 446.7 429.0 470.0 444.4 C493.3 459.7 528.3 482.8 540.0 490.5 L540.0 340.0 Z"/>
+          <path class="paper-teal" filter="url(#paper-shadow-up)" d="M-20.0 340.0 L-20.0 113.5 C-8.3 118.6 26.7 132.9 50.0 144.2 C73.3 155.5 96.7 166.9 120.0 181.4 C143.3 195.9 166.7 213.3 190.0 231.4 C213.3 249.5 236.7 271.0 260.0 290.2 C283.3 309.5 306.7 329.9 330.0 346.9 C353.3 363.8 376.7 378.9 400.0 392.0 C423.3 405.1 446.7 414.8 470.0 425.6 C493.3 436.4 528.3 451.7 540.0 456.9 L540.0 340.0 Z"/>
+          <path class="paper-gray" filter="url(#paper-shadow-up)" d="M-20.0 340.0 L-20.0 137.6 C-8.3 142.2 26.7 153.9 50.0 164.8 C73.3 175.8 96.7 188.6 120.0 203.4 C143.3 218.3 166.7 236.7 190.0 253.8 C213.3 270.9 236.7 290.3 260.0 306.1 C283.3 321.9 306.7 336.6 330.0 348.6 C353.3 360.7 376.7 369.3 400.0 378.5 C423.3 387.6 446.7 394.0 470.0 403.6 C493.3 413.2 528.3 430.7 540.0 436.2 L540.0 340.0 Z"/>
+          <path class="paper-teal-light" filter="url(#paper-shadow-up)" d="M-20.0 340.0 L-20.0 163.0 C-8.3 167.5 26.7 178.5 50.0 189.6 C73.3 200.6 96.7 214.9 120.0 229.3 C143.3 243.7 166.7 261.4 190.0 275.9 C213.3 290.4 236.7 305.1 260.0 316.5 C283.3 327.8 306.7 336.0 330.0 343.8 C353.3 351.7 376.7 356.0 400.0 363.3 C423.3 370.6 446.7 377.4 470.0 387.7 C493.3 398.0 528.3 418.8 540.0 425.0 L540.0 340.0 Z"/>
+        </svg>
+        <div class="final-cta__inner">
+          <span class="eyebrow" data-i18n="contact.eyebrow">Get in touch</span>
+          <h2 data-i18n-html="contact.title">Have a project in mind?<br />Let's build something <strong>meaningful.</strong></h2>
+          <div class="final-cta__actions">
+            <a class="btn btn-primary btn-large" href="start-a-project.html" data-i18n="contact.cta">Start Your Project</a>
+          </div>
 
-      <div class="contact-strip">
-        <a href="mailto:contact@erickramar.com">contact@erickramar.com</a>
-        <span data-i18n="contact.location">Pennsylvania, USA</span>
-        <!--
-          Add a phone number here if desired, e.g.:
-          <a href="tel:+15550000000">+1 (555) 000-0000</a>
-        -->
-      </div>
+          <div class="contact-strip">
+            <a href="mailto:contact@erickramar.com">contact@erickramar.com</a>
+            <span data-i18n="contact.location">Pennsylvania, USA</span>
+            <!--
+              Add a phone number here if desired, e.g.:
+              <a href="tel:+15550000000">+1 (555) 000-0000</a>
+            -->
+          </div>
 
-      <!--
-        Social links — add real profile URLs and uncomment when ready:
-        <div class="social-links" style="justify-content:center; margin-top: var(--space-3)">
-          <a href="https://linkedin.com/company/YOUR-HANDLE" aria-label="LinkedIn">in</a>
-          <a href="https://instagram.com/YOUR-HANDLE" aria-label="Instagram">ig</a>
-          <a href="https://x.com/YOUR-HANDLE" aria-label="X">x</a>
+          <!--
+            Social links — add real profile URLs and uncomment when ready:
+            <div class="social-links" style="justify-content:center; margin-top: var(--space-3)">
+              <a href="https://linkedin.com/company/YOUR-HANDLE" aria-label="LinkedIn">in</a>
+              <a href="https://instagram.com/YOUR-HANDLE" aria-label="Instagram">ig</a>
+              <a href="https://x.com/YOUR-HANDLE" aria-label="X">x</a>
+            </div>
+          -->
         </div>
-      -->
+      </div>
     </div>
   </section>
 </main>
 
 <!-- ==================== FOOTER ==================== -->
 <footer class="footer">
+  <div class="footer__paper" aria-hidden="true">
+    <svg class="paper-art paper-strip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="paper-gray-light" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 35.8 C10.8 37.1 103.3 44.8 165.0 43.9 C226.7 43.1 288.3 34.3 350.0 30.8 C411.7 27.2 473.3 20.6 535.0 22.5 C596.7 24.5 658.3 39.1 720.0 42.6 C781.7 46.2 843.3 48.0 905.0 43.9 C966.7 39.9 1028.3 20.2 1090.0 18.3 C1151.7 16.3 1213.3 26.5 1275.0 32.1 C1336.7 37.7 1429.2 48.4 1460.0 51.7 L1460.0 160.0 Z"/>
+      <path class="paper-teal" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 66.8 C10.8 64.8 103.3 59.9 165.0 54.6 C226.7 49.3 288.3 33.9 350.0 34.9 C411.7 36.0 473.3 56.2 535.0 61.0 C596.7 65.7 658.3 67.6 720.0 63.3 C781.7 59.0 843.3 37.1 905.0 35.2 C966.7 33.3 1028.3 46.2 1090.0 51.9 C1151.7 57.5 1213.3 70.8 1275.0 69.0 C1336.7 67.1 1429.2 45.4 1460.0 40.7 L1460.0 160.0 Z"/>
+      <path class="paper-coral" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 83.2 C10.8 80.3 103.3 68.9 165.0 65.8 C226.7 62.7 288.3 62.4 350.0 64.6 C411.7 66.8 473.3 79.2 535.0 78.9 C596.7 78.6 658.3 64.5 720.0 62.7 C781.7 61.0 843.3 65.0 905.0 68.3 C966.7 71.6 1028.3 84.1 1090.0 82.7 C1151.7 81.3 1213.3 63.0 1275.0 59.9 C1336.7 56.8 1429.2 63.4 1460.0 64.1 L1460.0 160.0 Z"/>
+      <path class="paper-footer" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 92.0 C10.8 89.8 103.3 77.7 165.0 78.6 C226.7 79.5 288.3 95.0 350.0 97.3 C411.7 99.5 473.3 95.1 535.0 92.0 C596.7 88.8 658.3 77.9 720.0 78.3 C781.7 78.7 843.3 93.5 905.0 94.3 C966.7 95.1 1028.3 84.9 1090.0 83.1 C1151.7 81.4 1213.3 80.8 1275.0 83.8 C1336.7 86.8 1429.2 98.1 1460.0 100.9 L1460.0 160.0 Z"/>
+    </svg>
+  </div>
   <div class="container">
     <div class="footer__top">
       <span class="footer__brand">Eric Kramar Studio LLC</span>
@@ -815,16 +927,16 @@
 </div>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="js/i18n-data.js?v=15"></script>
-<script src="js/i18n.js?v=15"></script>
-<script src="js/theme.js?v=15"></script>
-<script src="js/nav.js?v=15"></script>
-<script src="js/animations.js?v=15"></script>
-<script src="js/faq.js?v=15"></script>
-<script src="js/particle-logo.js?v=15"></script>
-<script src="js/cube.js?v=15"></script>
-<script src="js/node-network.js?v=15"></script>
-<script src="js/pricing-override.js?v=15"></script>
-<script src="js/project-gallery.js?v=15"></script>
+<script src="js/i18n-data.js?v=16"></script>
+<script src="js/i18n.js?v=16"></script>
+<script src="js/theme.js?v=16"></script>
+<script src="js/nav.js?v=16"></script>
+<script src="js/animations.js?v=16"></script>
+<script src="js/faq.js?v=16"></script>
+<script src="js/particle-logo.js?v=16"></script>
+<script src="js/cube.js?v=16"></script>
+<script src="js/node-network.js?v=16"></script>
+<script src="js/pricing-override.js?v=16"></script>
+<script src="js/project-gallery.js?v=16"></script>
 </body>
 </html>

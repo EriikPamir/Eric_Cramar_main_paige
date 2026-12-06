@@ -3,8 +3,8 @@
    with the connecting lines gradient-blended between whatever colors
    their two endpoints currently are. Pure canvas, no external asset.
    Replaces the earlier static SVG. */
-var NODE_COLOR_FROM = [10, 124, 255]; /* blue */
-var NODE_COLOR_TO = [34, 211, 238]; /* cyan */
+var NODE_COLOR_FROM = [47, 181, 169]; /* teal */
+var NODE_COLOR_TO = [240, 115, 106]; /* coral */
 var NODE_SHIMMER_SPEED = 0.6; /* how fast the color wave travels */
 var NODE_SHIMMER_SCALE = 0.01; /* how much position affects the wave (smaller = broader bands) */
 var NODE_DRIFT_SPEED = 0.4; /* how fast nodes drift */

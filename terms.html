@@ -7,12 +7,28 @@
 <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico" />
 <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png" />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/variables.css?v=15" />
-<link rel="stylesheet" href="css/base.css?v=15" />
-<link rel="stylesheet" href="css/components.css?v=15" />
-<link rel="stylesheet" href="css/sections.css?v=15" />
+<link rel="stylesheet" href="css/variables.css?v=16" />
+<link rel="stylesheet" href="css/base.css?v=16" />
+<link rel="stylesheet" href="css/components.css?v=16" />
+<link rel="stylesheet" href="css/sections.css?v=16" />
 </head>
 <body>
+<svg class="paper-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="paper-shadow-up" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="-3" stdDeviation="5" style="flood-color: var(--paper-shadow); flood-opacity: var(--paper-shadow-opacity)"/>
+    </filter>
+    <filter id="paper-shadow-down" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" style="flood-color: var(--paper-shadow); flood-opacity: var(--paper-shadow-opacity)"/>
+    </filter>
+    <linearGradient id="pg-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-teal-1)"/><stop offset="1" style="stop-color: var(--pg-teal-2)"/></linearGradient>
+    <linearGradient id="pg-teal-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-teal-light-1)"/><stop offset="1" style="stop-color: var(--pg-teal-light-2)"/></linearGradient>
+    <linearGradient id="pg-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-coral-1)"/><stop offset="1" style="stop-color: var(--pg-coral-2)"/></linearGradient>
+    <linearGradient id="pg-gray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-gray-1)"/><stop offset="1" style="stop-color: var(--pg-gray-2)"/></linearGradient>
+    <linearGradient id="pg-gray-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-gray-light-1)"/><stop offset="1" style="stop-color: var(--pg-gray-light-2)"/></linearGradient>
+    <linearGradient id="pg-footer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: var(--pg-footer-1)"/><stop offset="1" style="stop-color: var(--pg-footer-2)"/></linearGradient>
+  </defs>
+</svg>
 <header class="nav" data-nav>
   <div class="container nav__inner">
     <a class="nav__brand" href="index.html">
@@ -97,6 +113,14 @@
 </main>
 
 <footer class="footer">
+  <div class="footer__paper" aria-hidden="true">
+    <svg class="paper-art paper-strip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="paper-gray-light" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 35.8 C10.8 37.1 103.3 44.8 165.0 43.9 C226.7 43.1 288.3 34.3 350.0 30.8 C411.7 27.2 473.3 20.6 535.0 22.5 C596.7 24.5 658.3 39.1 720.0 42.6 C781.7 46.2 843.3 48.0 905.0 43.9 C966.7 39.9 1028.3 20.2 1090.0 18.3 C1151.7 16.3 1213.3 26.5 1275.0 32.1 C1336.7 37.7 1429.2 48.4 1460.0 51.7 L1460.0 160.0 Z"/>
+      <path class="paper-teal" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 66.8 C10.8 64.8 103.3 59.9 165.0 54.6 C226.7 49.3 288.3 33.9 350.0 34.9 C411.7 36.0 473.3 56.2 535.0 61.0 C596.7 65.7 658.3 67.6 720.0 63.3 C781.7 59.0 843.3 37.1 905.0 35.2 C966.7 33.3 1028.3 46.2 1090.0 51.9 C1151.7 57.5 1213.3 70.8 1275.0 69.0 C1336.7 67.1 1429.2 45.4 1460.0 40.7 L1460.0 160.0 Z"/>
+      <path class="paper-coral" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 83.2 C10.8 80.3 103.3 68.9 165.0 65.8 C226.7 62.7 288.3 62.4 350.0 64.6 C411.7 66.8 473.3 79.2 535.0 78.9 C596.7 78.6 658.3 64.5 720.0 62.7 C781.7 61.0 843.3 65.0 905.0 68.3 C966.7 71.6 1028.3 84.1 1090.0 82.7 C1151.7 81.3 1213.3 63.0 1275.0 59.9 C1336.7 56.8 1429.2 63.4 1460.0 64.1 L1460.0 160.0 Z"/>
+      <path class="paper-footer" filter="url(#paper-shadow-up)" d="M-20.0 160.0 L-20.0 92.0 C10.8 89.8 103.3 77.7 165.0 78.6 C226.7 79.5 288.3 95.0 350.0 97.3 C411.7 99.5 473.3 95.1 535.0 92.0 C596.7 88.8 658.3 77.9 720.0 78.3 C781.7 78.7 843.3 93.5 905.0 94.3 C966.7 95.1 1028.3 84.9 1090.0 83.1 C1151.7 81.4 1213.3 80.8 1275.0 83.8 C1336.7 86.8 1429.2 98.1 1460.0 100.9 L1460.0 160.0 Z"/>
+    </svg>
+  </div>
   <div class="container">
     <div class="footer__top">
       <span class="footer__brand">Eric Kramar Studio LLC</span>
@@ -122,9 +146,9 @@
   document.getElementById("year").textContent = new Date().getFullYear();
   document.getElementById("year2").textContent = new Date().getFullYear();
 </script>
-<script src="js/i18n-data.js?v=15"></script>
-<script src="js/i18n.js?v=15"></script>
-<script src="js/theme.js?v=15"></script>
-<script src="js/nav.js?v=15"></script>
+<script src="js/i18n-data.js?v=16"></script>
+<script src="js/i18n.js?v=16"></script>
+<script src="js/theme.js?v=16"></script>
+<script src="js/nav.js?v=16"></script>
 </body>
 </html>

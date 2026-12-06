@@ -35,6 +35,30 @@ body {
   overflow-x: hidden;
 }
 
+/* Soft colored light that sits behind every glass surface, so the
+   frosted cards have something warm to blur. Fixed to the viewport and
+   composited on its own layer, so it costs nothing while scrolling. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40vmax 34vmax at 92% 4%, var(--glow-orange), transparent 70%),
+    radial-gradient(36vmax 30vmax at 4% 58%, var(--glow-teal), transparent 70%),
+    radial-gradient(30vmax 26vmax at 70% 100%, var(--glow-coral), transparent 70%);
+}
+
+/* Hidden holder for the shared paper-cut SVG defs (gradients + shadows).
+   Not display:none — some browsers drop gradients defined inside it. */
+.paper-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 img, svg, video {
   max-width: 100%;
   display: block;
@@ -77,7 +101,22 @@ h1, h2, h3, h4 {
 
 h1 { font-size: var(--fs-hero); }
 h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); }
+h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; }
+
+/* Split-weight headlines: light, soft-gray words with the key phrase in
+   <strong> — "Intelligent **Solar** Control". Any h1/h2 that contains a
+   <strong> switches to this style automatically. */
+h1:has(strong),
+h2:has(strong) {
+  font-weight: 300;
+  color: var(--color-text-soft);
+}
+
+h1 strong,
+h2 strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
 
 .lead {
   font-size: var(--fs-lead);
@@ -101,22 +140,19 @@ h3 { font-size: var(--fs-h3); }
   padding-block: var(--space-section);
 }
 
+/* Kept as a hook; bands are transparent so the warm glows behind the
+   glass run continuously down the page instead of stopping at hard edges. */
 .section-alt {
-  background: var(--color-bg-alt);
-}
-
-.section-dark {
-  background: #0b0b0c;
-  color: #f5f5f7;
-}
-
-.section-dark .lead {
-  color: #a1a1a6;
+  background: transparent;
 }
 
 .section-header {
-  max-width: 640px;
+  max-width: 680px;
   margin-bottom: var(--space-5);
+}
+
+.section-header .lead {
+  margin-top: var(--space-2);
 }
 
 .section-header.center {
@@ -124,14 +160,42 @@ h3 { font-size: var(--fs-h3); }
   text-align: center;
 }
 
+/* Small frosted pill with a glowing orange dot */
 .eyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-soft);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent), 0 0 10px var(--accent-glow);
+}
+
+/* Reusable frosted-glass surface */
+.glass {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--shadow-soft);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 
 .visually-hidden {
@@ -150,8 +214,8 @@ h3 { font-size: var(--fs-h3); }
   position: absolute;
   left: var(--space-2);
   top: -100px;
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--color-text);
+  color: var(--color-bg);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   z-index: 1000;
@@ -162,7 +226,28 @@ h3 { font-size: var(--fs-h3); }
   top: var(--space-2);
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
 ::selection {
   background: var(--color-accent);
   color: #fff;
 }
+
+/* ---- Paper-cut layers (SVGs generated into the HTML) ---- */
+
+.paper-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.paper-teal { fill: url(#pg-teal); }
+.paper-teal-light { fill: url(#pg-teal-light); }
+.paper-coral { fill: url(#pg-coral); }
+.paper-gray { fill: url(#pg-gray); }
+.paper-gray-light { fill: url(#pg-gray-light); }
+.paper-footer { fill: url(#pg-footer); }

@@ -1,44 +1,93 @@
 /* ==========================================================================
    Design tokens — Eric Kramar Studio LLC
    Change colors, fonts and spacing here; everything else reads from these.
+
+   Look: warm greige "clay" base, frosted-glass surfaces with soft glows,
+   a single orange accent, and layered paper-cut shapes in teal / coral /
+   warm gray (see the --pg-* paper tokens at the bottom of each theme).
    ========================================================================== */
 
 :root {
   /* ---- Light theme (default) ---- */
-  --color-bg: #ffffff;
-  --color-bg-alt: #f5f5f7;       /* alternating section background ("parchment") */
-  --color-surface: #ffffff;       /* cards, inputs */
-  --color-text: #1d1d1f;
-  --color-text-muted: #6e6e73;
-  --color-border: #e5e5ea;
-  --color-border-strong: #d2d2d7;
-  --dot-color: rgba(10, 124, 255, 0.22);
+  --color-bg: #ebe7e3;            /* warm greige page background */
+  --color-bg-alt: #e4dfda;        /* alternating band / footer */
+  --color-surface: #f6f3f0;       /* solid surface (inputs, opaque cards) */
+  --color-text: #1f1c1a;
+  --color-text-muted: #66605a;    /* body copy on greige — 5:1 */
+  --color-text-soft: #857e77;     /* light half of split headlines (large text only) */
+  --color-border: rgba(31, 28, 26, 0.09);
+  --color-border-strong: rgba(31, 28, 26, 0.16);
 
-  /* ---- Single accent (same in both themes) ---- */
-  --color-accent: #0a7cff;
-  --color-accent-hover: #2f8fff;
-  --color-accent-contrast: #ffffff;
+  /* ---- Accent: orange (fills, glows, icons) ---- */
+  --color-accent: #f26a1f;
+  --color-accent-hi: #ffa166;     /* gradient highlight */
+  --color-accent-text: #a3460c;   /* orange used as small text — 5:1 on greige */
+  --color-accent-contrast: #1f1c1a;
+  --accent-glow: rgba(242, 106, 31, 0.45);
 
-  /* ---- Overlays / shadows ---- */
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
-  --shadow-lifted: 0 4px 12px rgba(0, 0, 0, 0.06), 0 20px 48px rgba(0, 0, 0, 0.10);
+  /* ---- Paper-cut palette (flat colors for UI bits) ---- */
+  --color-teal: #2fb5a9;
+  --color-teal-light: #8fdcd2;
+  --color-coral: #f0736a;
+  --color-gray-warm: #a19b95;
+
+  /* ---- Glass surfaces ---- */
+  --glass-fill: linear-gradient(150deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.34));
+  --glass-fill-strong: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
+  --glass-solid: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-blur: blur(18px) saturate(140%);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* ---- Shadows (warm-tinted, very soft) ---- */
+  --shadow-soft: 0 1px 2px rgba(74, 52, 38, 0.05), 0 12px 32px -12px rgba(74, 52, 38, 0.18);
+  --shadow-lifted: 0 2px 6px rgba(74, 52, 38, 0.06), 0 30px 60px -24px rgba(74, 52, 38, 0.32);
+
+  /* ---- Background glows behind the glass ---- */
+  --glow-orange: rgba(255, 150, 90, 0.38);
+  --glow-teal: rgba(95, 205, 192, 0.3);
+  --glow-coral: rgba(240, 115, 106, 0.26);
+
+  /* ---- Paper-cut layers (gradient stops: top-left -> bottom-right) ---- */
+  --pg-teal-1: #74d3c8;
+  --pg-teal-2: #2fb5a9;
+  --pg-teal-light-1: #cdefe9;
+  --pg-teal-light-2: #8fdcd2;
+  --pg-coral-1: #f9a59b;
+  --pg-coral-2: #ee6d64;
+  --pg-gray-1: #c9c3bd;
+  --pg-gray-2: #a19b95;
+  --pg-gray-light-1: #ece8e4;
+  --pg-gray-light-2: #d2ccc6;
+  --pg-footer-1: #e4dfda;
+  --pg-footer-2: #e4dfda;
+  --paper-top: #faf8f6;           /* the "white sheet" the layers are cut into */
+  --paper-shadow: #4a3426;
+  --paper-shadow-opacity: 0.3;
+  --paper-edge: rgba(255, 255, 255, 0.5);
+  --chip-fill: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
+  --logo-shadow: drop-shadow(0 10px 14px rgba(74, 52, 38, 0.22)) drop-shadow(0 2px 3px rgba(74, 52, 38, 0.18));
+
+  /* ---- Status colors ---- */
+  --color-danger: #b42318;
+  --color-success: #13695f;
 
   /* ---- Typography ---- */
   --font-display: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
 
-  --fs-hero: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-  --fs-h2: clamp(2rem, 2.5vw + 1rem, 3rem);
-  --fs-h3: clamp(1.5rem, 1vw + 1rem, 1.75rem);
-  --fs-lead: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
+  --fs-hero: clamp(2.5rem, 3.7vw + 1rem, 4.35rem);
+  --fs-h2: clamp(2.1rem, 2.8vw + 1rem, 3.4rem);
+  --fs-h3: clamp(1.35rem, 0.8vw + 1rem, 1.6rem);
+  --fs-lead: clamp(1.0625rem, 0.4vw + 1rem, 1.25rem);
   --fs-body: 1.0625rem; /* 17px */
   --fs-small: 0.875rem;
   --fs-micro: 0.75rem;
 
-  --lh-tight: 1.1;
-  --lh-normal: 1.5;
-  --tracking-tight: -0.02em;
+  --lh-tight: 1.05;
+  --lh-normal: 1.55;
+  --tracking-tight: -0.035em;
 
   /* ---- Spacing (8px base) ---- */
   --space-1: 0.5rem;
@@ -47,13 +96,15 @@
   --space-4: 2rem;
   --space-5: 3rem;
   --space-6: 4rem;
-  --space-section: clamp(4rem, 10vw, 7.5rem);
+  --space-8: 6rem;
+  --space-section: clamp(4.5rem, 10vw, 8rem);
 
   /* ---- Layout ---- */
   --container-max: 1280px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 28px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --radius-xl: 40px;
   --radius-pill: 9999px;
 
   /* ---- Motion ---- */
@@ -63,33 +114,98 @@
   --duration-slow: 700ms;
 
   --nav-height: 64px;
+  --nav-gap: 14px; /* floating nav's distance from the viewport edge */
+
+  color-scheme: light;
 }
 
-/* ---- Dark theme ---- */
+/* ---- Dark theme: warm graphite, same glass + paper language ---- */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-bg: #0b0b0c;
-    --color-bg-alt: #18181a;
-    --color-surface: #161618;
-    --color-text: #f5f5f7;
-    --color-text-muted: #a1a1a6;
-    --color-border: rgba(255, 255, 255, 0.12);
-    --color-border-strong: rgba(255, 255, 255, 0.18);
-    --dot-color: rgba(10, 124, 255, 0.4);
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
-    --shadow-lifted: 0 4px 12px rgba(0, 0, 0, 0.35), 0 20px 48px rgba(0, 0, 0, 0.45);
+    --color-bg: #1b1917;
+    --color-bg-alt: #211e1c;
+    --color-surface: #26231f;
+    --color-text: #f3efeb;
+    --color-text-muted: #a69f98;
+    --color-text-soft: #8a837c;
+    --color-border: rgba(255, 245, 235, 0.09);
+    --color-border-strong: rgba(255, 245, 235, 0.16);
+    --color-accent-text: #ff9a5c;
+    --accent-glow: rgba(242, 106, 31, 0.55);
+    --glass-fill: linear-gradient(150deg, rgba(255, 245, 235, 0.075), rgba(255, 245, 235, 0.025));
+    --glass-fill-strong: linear-gradient(150deg, rgba(255, 245, 235, 0.12), rgba(255, 245, 235, 0.05));
+    --glass-solid: rgba(255, 245, 235, 0.06);
+    --glass-border: rgba(255, 245, 235, 0.1);
+    --glass-highlight: inset 0 1px 0 rgba(255, 245, 235, 0.08);
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+    --shadow-lifted: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+    --glow-orange: rgba(242, 106, 31, 0.2);
+    --glow-teal: rgba(47, 181, 169, 0.16);
+    --glow-coral: rgba(240, 115, 106, 0.14);
+    --pg-teal-1: #45bdb1;
+    --pg-teal-2: #1f8f85;
+    --pg-teal-light-1: #86d6cc;
+    --pg-teal-light-2: #4fb3a8;
+    --pg-coral-1: #f2897f;
+    --pg-coral-2: #d65c53;
+    --pg-gray-1: #5b544e;
+    --pg-gray-2: #47413c;
+    --pg-gray-light-1: #3e3935;
+    --pg-gray-light-2: #332f2b;
+    --pg-footer-1: #211e1c;
+    --pg-footer-2: #211e1c;
+    --paper-top: #262320;
+    --paper-shadow: #000000;
+    --paper-shadow-opacity: 0.55;
+    --paper-edge: rgba(255, 245, 235, 0.07);
+    --chip-fill: linear-gradient(150deg, rgba(52, 47, 43, 0.9), rgba(38, 35, 31, 0.78));
+    --logo-shadow: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+    --color-danger: #ff8a7d;
+    --color-success: #8fdcd2;
+    color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --color-bg: #0b0b0c;
-  --color-bg-alt: #18181a;
-  --color-surface: #161618;
-  --color-text: #f5f5f7;
-  --color-text-muted: #a1a1a6;
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-border-strong: rgba(255, 255, 255, 0.18);
-  --dot-color: rgba(10, 124, 255, 0.4);
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
-  --shadow-lifted: 0 4px 12px rgba(0, 0, 0, 0.35), 0 20px 48px rgba(0, 0, 0, 0.45);
+  --color-bg: #1b1917;
+  --color-bg-alt: #211e1c;
+  --color-surface: #26231f;
+  --color-text: #f3efeb;
+  --color-text-muted: #a69f98;
+  --color-text-soft: #8a837c;
+  --color-border: rgba(255, 245, 235, 0.09);
+  --color-border-strong: rgba(255, 245, 235, 0.16);
+  --color-accent-text: #ff9a5c;
+  --accent-glow: rgba(242, 106, 31, 0.55);
+  --glass-fill: linear-gradient(150deg, rgba(255, 245, 235, 0.075), rgba(255, 245, 235, 0.025));
+  --glass-fill-strong: linear-gradient(150deg, rgba(255, 245, 235, 0.12), rgba(255, 245, 235, 0.05));
+  --glass-solid: rgba(255, 245, 235, 0.06);
+  --glass-border: rgba(255, 245, 235, 0.1);
+  --glass-highlight: inset 0 1px 0 rgba(255, 245, 235, 0.08);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow-lifted: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
+  --glow-orange: rgba(242, 106, 31, 0.2);
+  --glow-teal: rgba(47, 181, 169, 0.16);
+  --glow-coral: rgba(240, 115, 106, 0.14);
+  --pg-teal-1: #45bdb1;
+  --pg-teal-2: #1f8f85;
+  --pg-teal-light-1: #86d6cc;
+  --pg-teal-light-2: #4fb3a8;
+  --pg-coral-1: #f2897f;
+  --pg-coral-2: #d65c53;
+  --pg-gray-1: #5b544e;
+  --pg-gray-2: #47413c;
+  --pg-gray-light-1: #3e3935;
+  --pg-gray-light-2: #332f2b;
+  --pg-footer-1: #211e1c;
+  --pg-footer-2: #211e1c;
+  --paper-top: #262320;
+  --paper-shadow: #000000;
+  --paper-shadow-opacity: 0.55;
+  --paper-edge: rgba(255, 245, 235, 0.07);
+  --chip-fill: linear-gradient(150deg, rgba(52, 47, 43, 0.9), rgba(38, 35, 31, 0.78));
+  --logo-shadow: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+  --color-danger: #ff8a7d;
+  --color-success: #8fdcd2;
+  color-scheme: dark;
 }
