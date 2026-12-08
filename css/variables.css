@@ -3,8 +3,9 @@
    Change colors, fonts and spacing here; everything else reads from these.
 
    Look: warm greige "clay" base, frosted-glass surfaces with soft glows,
-   a single orange accent, and layered paper-cut shapes in teal / coral /
-   warm gray (see the --pg-* paper tokens at the bottom of each theme).
+   a monochrome graphite accent (light pearl in the dark theme), and
+   layered paper-cut shapes in teal / coral / warm gray (see the --pg-*
+   paper tokens at the bottom of each theme) as the only real color.
    ========================================================================== */
 
 :root {
@@ -18,12 +19,14 @@
   --color-border: rgba(31, 28, 26, 0.09);
   --color-border-strong: rgba(31, 28, 26, 0.16);
 
-  /* ---- Accent: orange (fills, glows, icons) ---- */
-  --color-accent: #f26a1f;
-  --color-accent-hi: #ffa166;     /* gradient highlight */
-  --color-accent-text: #a3460c;   /* orange used as small text — 5:1 on greige */
-  --color-accent-contrast: #1f1c1a;
-  --accent-glow: rgba(242, 106, 31, 0.45);
+  /* ---- Accent: dark graphite (buttons, dots, active states) ---- */
+  --color-accent: #2b2724;
+  --color-accent-hi: #6b635c;     /* gradient highlight on glossy balls */
+  --color-accent-deep: #141211;   /* gradient shadow side */
+  --color-accent-text: #2b2724;   /* accent used as small text */
+  --color-accent-contrast: #ffffff; /* text/icons sitting on the accent */
+  --accent-glow: rgba(31, 28, 26, 0.38);
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
 
   /* ---- Paper-cut palette (flat colors for UI bits) ---- */
   --color-teal: #2fb5a9;
@@ -44,7 +47,7 @@
   --shadow-lifted: 0 2px 6px rgba(74, 52, 38, 0.06), 0 30px 60px -24px rgba(74, 52, 38, 0.32);
 
   /* ---- Background glows behind the glass ---- */
-  --glow-orange: rgba(255, 150, 90, 0.38);
+  --glow-sand: rgba(176, 164, 152, 0.34);
   --glow-teal: rgba(95, 205, 192, 0.3);
   --glow-coral: rgba(240, 115, 106, 0.26);
 
@@ -130,8 +133,13 @@
     --color-text-soft: #8a837c;
     --color-border: rgba(255, 245, 235, 0.09);
     --color-border-strong: rgba(255, 245, 235, 0.16);
-    --color-accent-text: #ff9a5c;
-    --accent-glow: rgba(242, 106, 31, 0.55);
+    --color-accent: #ece6df;
+    --color-accent-hi: #ffffff;
+    --color-accent-deep: #bdb4aa;
+    --color-accent-text: #ece6df;
+    --color-accent-contrast: #1b1917;
+    --accent-glow: rgba(255, 245, 235, 0.22);
+    --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1917' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
     --glass-fill: linear-gradient(150deg, rgba(255, 245, 235, 0.075), rgba(255, 245, 235, 0.025));
     --glass-fill-strong: linear-gradient(150deg, rgba(255, 245, 235, 0.12), rgba(255, 245, 235, 0.05));
     --glass-solid: rgba(255, 245, 235, 0.06);
@@ -139,7 +147,7 @@
     --glass-highlight: inset 0 1px 0 rgba(255, 245, 235, 0.08);
     --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
     --shadow-lifted: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
-    --glow-orange: rgba(242, 106, 31, 0.2);
+    --glow-sand: rgba(255, 245, 235, 0.05);
     --glow-teal: rgba(47, 181, 169, 0.16);
     --glow-coral: rgba(240, 115, 106, 0.14);
     --pg-teal-1: #45bdb1;
@@ -175,8 +183,13 @@
   --color-text-soft: #8a837c;
   --color-border: rgba(255, 245, 235, 0.09);
   --color-border-strong: rgba(255, 245, 235, 0.16);
-  --color-accent-text: #ff9a5c;
-  --accent-glow: rgba(242, 106, 31, 0.55);
+  --color-accent: #ece6df;
+  --color-accent-hi: #ffffff;
+  --color-accent-deep: #bdb4aa;
+  --color-accent-text: #ece6df;
+  --color-accent-contrast: #1b1917;
+  --accent-glow: rgba(255, 245, 235, 0.22);
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1917' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
   --glass-fill: linear-gradient(150deg, rgba(255, 245, 235, 0.075), rgba(255, 245, 235, 0.025));
   --glass-fill-strong: linear-gradient(150deg, rgba(255, 245, 235, 0.12), rgba(255, 245, 235, 0.05));
   --glass-solid: rgba(255, 245, 235, 0.06);
@@ -184,7 +197,7 @@
   --glass-highlight: inset 0 1px 0 rgba(255, 245, 235, 0.08);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
   --shadow-lifted: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
-  --glow-orange: rgba(242, 106, 31, 0.2);
+  --glow-sand: rgba(255, 245, 235, 0.05);
   --glow-teal: rgba(47, 181, 169, 0.16);
   --glow-coral: rgba(240, 115, 106, 0.14);
   --pg-teal-1: #45bdb1;

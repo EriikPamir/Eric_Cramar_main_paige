@@ -16,11 +16,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="css/variables.css?v=16" />
-<link rel="stylesheet" href="css/base.css?v=16" />
-<link rel="stylesheet" href="css/components.css?v=16" />
-<link rel="stylesheet" href="css/sections.css?v=16" />
-<link rel="stylesheet" href="css/animations.css?v=16" />
+<link rel="stylesheet" href="css/variables.css?v=17" />
+<link rel="stylesheet" href="css/base.css?v=17" />
+<link rel="stylesheet" href="css/components.css?v=17" />
+<link rel="stylesheet" href="css/sections.css?v=17" />
+<link rel="stylesheet" href="css/animations.css?v=17" />
 </head>
 <body>
 <svg class="paper-defs" width="0" height="0" aria-hidden="true" focusable="false">
@@ -140,12 +140,12 @@
           <svg class="hero-chip__spark" viewBox="0 0 140 34" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#f26a1f" stop-opacity="0.35"/>
-                <stop offset="1" stop-color="#f26a1f" stop-opacity="0"/>
+                <stop offset="0" class="spark-stop" stop-opacity="0.28"/>
+                <stop offset="1" class="spark-stop" stop-opacity="0"/>
               </linearGradient>
             </defs>
             <path d="M0 26 C14 24 22 28 34 22 S56 12 70 16 S92 26 106 14 S128 4 140 6 L140 34 L0 34 Z" fill="url(#spark-fill)"/>
-            <path d="M0 26 C14 24 22 28 34 22 S56 12 70 16 S92 26 106 14 S128 4 140 6" fill="none" stroke="#f26a1f" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            <path d="M0 26 C14 24 22 28 34 22 S56 12 70 16 S92 26 106 14 S128 4 140 6" class="spark-line" fill="none" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
           </svg>
         </div>
 
@@ -169,7 +169,7 @@
       </div>
 
       <div class="value-list" data-reveal-group>
-        <div class="value-list__item card card-glow glow-orange" data-reveal-child>
+        <div class="value-list__item card card-glow glow-sand" data-reveal-child>
           <span class="index">01</span>
           <h3 data-i18n="value.item1.title">Build trust</h3>
           <p data-i18n="value.item1.desc">A polished, professional presence tells visitors your business is legitimate and worth their time.</p>
@@ -194,7 +194,7 @@
           <h3 data-i18n="value.item5.title">Be fast &amp; easy</h3>
           <p data-i18n="value.item5.desc">Speed and clarity keep people on the page. Slow, confusing sites lose customers before they convert.</p>
         </div>
-        <div class="value-list__item card card-glow glow-orange" data-reveal-child>
+        <div class="value-list__item card card-glow glow-sand" data-reveal-child>
           <span class="index">06</span>
           <h3 data-i18n="value.item6.title">Scale with you</h3>
           <p data-i18n="value.item6.desc">Built to grow — new pages, features and integrations can be added as your business expands.</p>
@@ -330,7 +330,7 @@
     <!-- 01 — Luxury / 3D Product -->
     <article class="work-tile" data-reveal>
       <div class="container work-tile__grid">
-        <div class="work-tile__visual work-tile__visual--orange">
+        <div class="work-tile__visual work-tile__visual--sand">
           <div class="cube-stage" data-cursor-cube>
             <div class="cube">
               <div class="cube__face cube__face--front"></div>
@@ -380,7 +380,7 @@
             <rect x="78" y="150" width="56" height="8" rx="4" class="mock-teal"/>
             <rect x="78" y="168" width="90" height="6" rx="3" class="mock-muted"/>
             <rect x="78" y="182" width="70" height="6" rx="3" class="mock-muted"/>
-            <rect x="228" y="150" width="56" height="8" rx="4" class="mock-orange"/>
+            <rect x="228" y="150" width="56" height="8" rx="4" class="mock-accent"/>
             <rect x="228" y="168" width="90" height="6" rx="3" class="mock-muted"/>
             <rect x="228" y="182" width="70" height="6" rx="3" class="mock-muted"/>
             <rect x="60" y="244" width="104" height="22" rx="11" class="mock-coral"/>
@@ -419,9 +419,9 @@
           <svg class="ecom-grid" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
             <g class="ecom-tile ecom-tile--1"><rect class="ecom-swatch" x="50" y="50" width="90" height="90" rx="12" style="--swatch-color:#2fb5a9"/></g>
             <g class="ecom-tile ecom-tile--2"><rect class="ecom-swatch" x="155" y="50" width="90" height="90" rx="12" style="--swatch-color:#f0736a"/></g>
-            <g class="ecom-tile ecom-tile--3"><rect class="ecom-swatch" x="260" y="50" width="90" height="90" rx="12" style="--swatch-color:#f26a1f"/></g>
+            <g class="ecom-tile ecom-tile--3"><rect class="ecom-swatch" x="260" y="50" width="90" height="90" rx="12" style="--swatch-color:var(--color-accent)"/></g>
             <g class="ecom-tile ecom-tile--4"><rect class="ecom-swatch" x="50" y="160" width="90" height="90" rx="12" style="--swatch-color:#8fdcd2"/></g>
-            <g class="ecom-tile ecom-tile--5"><rect class="ecom-swatch" x="155" y="160" width="90" height="90" rx="12" style="--swatch-color:#ffa166"/></g>
+            <g class="ecom-tile ecom-tile--5"><rect class="ecom-swatch" x="155" y="160" width="90" height="90" rx="12" style="--swatch-color:#8a827b"/></g>
             <g class="ecom-tile ecom-tile--6"><rect class="ecom-swatch" x="260" y="160" width="90" height="90" rx="12" style="--swatch-color:#a19b95"/></g>
           </svg>
         </div>
@@ -458,8 +458,8 @@
           <svg class="rest-icon" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
             <defs>
               <radialGradient id="g4" cx="50%" cy="45%" r="60%">
-                <stop offset="0%" stop-color="#f26a1f" stop-opacity="0.6"/>
-                <stop offset="100%" stop-color="#f26a1f" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#e9dfd4" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#e9dfd4" stop-opacity="0"/>
               </radialGradient>
             </defs>
             <circle class="rest-icon__glow" cx="200" cy="150" r="90" fill="url(#g4)"/>
@@ -927,16 +927,16 @@
 </div>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="js/i18n-data.js?v=16"></script>
-<script src="js/i18n.js?v=16"></script>
-<script src="js/theme.js?v=16"></script>
-<script src="js/nav.js?v=16"></script>
-<script src="js/animations.js?v=16"></script>
-<script src="js/faq.js?v=16"></script>
-<script src="js/particle-logo.js?v=16"></script>
-<script src="js/cube.js?v=16"></script>
-<script src="js/node-network.js?v=16"></script>
-<script src="js/pricing-override.js?v=16"></script>
-<script src="js/project-gallery.js?v=16"></script>
+<script src="js/i18n-data.js?v=17"></script>
+<script src="js/i18n.js?v=17"></script>
+<script src="js/theme.js?v=17"></script>
+<script src="js/nav.js?v=17"></script>
+<script src="js/animations.js?v=17"></script>
+<script src="js/faq.js?v=17"></script>
+<script src="js/particle-logo.js?v=17"></script>
+<script src="js/cube.js?v=17"></script>
+<script src="js/node-network.js?v=17"></script>
+<script src="js/pricing-override.js?v=17"></script>
+<script src="js/project-gallery.js?v=17"></script>
 </body>
 </html>

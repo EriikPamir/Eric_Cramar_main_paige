@@ -182,7 +182,7 @@
 }
 
 /* ---- Buttons ----
-   Primary = frosted pill + the glowing orange arrow circle (the
+   Primary = frosted pill + the glossy graphite arrow circle (the
    "Get Started  →" pair from the reference, fused into one control).
    Ghost   = outlined pill that frosts on hover. */
 
@@ -223,8 +223,8 @@
   height: 38px;
   border-radius: 50%;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 16px no-repeat,
-    radial-gradient(circle at 32% 28%, var(--color-accent-hi), var(--color-accent) 58%, #dc520b);
+    var(--icon-arrow) center / 16px no-repeat,
+    radial-gradient(circle at 32% 28%, var(--color-accent-hi), var(--color-accent) 58%, var(--color-accent-deep));
   box-shadow: 0 8px 18px -6px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
   transition: transform var(--duration-base) var(--ease-spring), box-shadow var(--duration-base) ease;
 }
@@ -292,7 +292,7 @@
 
 /* Optional soft color glow inside a card (like the reference's
    "Generation Index" / "Storage Balance" tiles). Pick a color with
-   .glow-orange / .glow-teal / .glow-coral on the card. */
+   .glow-sand / .glow-teal / .glow-coral on the card. */
 .card-glow {
   position: relative;
   overflow: hidden;
@@ -308,7 +308,7 @@
   right: -18%;
   top: -28%;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--card-glow, var(--glow-orange)), transparent 68%);
+  background: radial-gradient(circle, var(--card-glow, var(--glow-sand)), transparent 68%);
   filter: blur(6px);
   pointer-events: none;
   transition: transform var(--duration-slow) var(--ease-spring);
@@ -318,7 +318,7 @@
   transform: scale(1.15) translate(-4%, 4%);
 }
 
-.glow-orange { --card-glow: rgba(255, 138, 61, 0.55); }
+.glow-sand { --card-glow: rgba(166, 152, 139, 0.5); }
 .glow-teal { --card-glow: rgba(64, 196, 182, 0.5); }
 .glow-coral { --card-glow: rgba(240, 115, 106, 0.48); }
 
@@ -522,7 +522,7 @@
   transform: rotate(180deg);
   background: var(--color-accent);
   border-color: transparent;
-  color: #fff;
+  color: var(--color-accent-contrast);
   box-shadow: 0 6px 14px -4px var(--accent-glow);
 }
 

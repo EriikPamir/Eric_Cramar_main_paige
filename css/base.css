@@ -45,7 +45,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(40vmax 34vmax at 92% 4%, var(--glow-orange), transparent 70%),
+    radial-gradient(40vmax 34vmax at 92% 4%, var(--glow-sand), transparent 70%),
     radial-gradient(36vmax 30vmax at 4% 58%, var(--glow-teal), transparent 70%),
     radial-gradient(30vmax 26vmax at 70% 100%, var(--glow-coral), transparent 70%);
 }
@@ -160,7 +160,7 @@ h2 strong {
   text-align: center;
 }
 
-/* Small frosted pill with a glowing orange dot */
+/* Small frosted pill with a graphite dot */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -233,7 +233,7 @@ h2 strong {
 
 ::selection {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-accent-contrast);
 }
 
 /* ---- Paper-cut layers (SVGs generated into the HTML) ---- */
