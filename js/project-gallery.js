@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .join("");
 
     article.innerHTML =
-      '<div class="container work-tile__grid">' +
+      '<div class="work-tile__grid">' +
         '<div class="work-tile__visual" style="background:var(--color-bg-alt)">' +
           (firstImage
             ? '<img src="' + escapeHtml(firstImage) + '" alt="" style="width:100%;height:100%;object-fit:cover" />'
@@ -121,13 +121,22 @@ document.addEventListener("DOMContentLoaded", function () {
     return article;
   }
 
-  var workSection = document.querySelector("#work");
-  if (workSection) {
-    loadProjectsData().then(function (data) {
-      var extra = data.extra || [];
-      extra.forEach(function (project, i) {
-        workSection.appendChild(buildTile(project, 6 + i));
-      });
+  /* "View Project" only appears once a project has screenshots */
+  loadProjectsData().then(function (data) {
+    document.querySelectorAll("#work [data-project-key]").forEach(function (btn) {
+      var entry = data.items && data.items[btn.getAttribute("data-project-key")];
+      btn.hidden = !(entry && entry.images && entry.images.length);
     });
-  }
+
+    var more = document.querySelector("[data-more-work]");
+    var extra = data.extra || [];
+    if (!more || !extra.length) return;
+    var wrap = document.createElement("div");
+    wrap.className = "wrap";
+    extra.forEach(function (project, i) {
+      wrap.appendChild(buildTile(project, 6 + i));
+    });
+    more.appendChild(wrap);
+    more.hidden = false;
+  });
 });

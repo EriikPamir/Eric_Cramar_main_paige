@@ -6,7 +6,7 @@ Plain HTML/CSS/JS — no build step, no framework. Open any file and edit it dir
 
 ## Running locally
 
-No install needed. Either open `index.html` directly in a browser, or serve it locally (recommended, so relative paths and the theme toggle behave exactly like production):
+No install needed. Serve the folder locally (the 3D stage does not run from a file opened directly):
 
 ```bash
 python -m http.server 8000
@@ -29,26 +29,25 @@ data/
   pricing.json           Admin-editable overrides for the 4 pricing cards' name/price
 
 css/
-  variables.css          Design tokens — colors (light+dark), fonts, spacing, radii. Start here for any visual tweak.
-  base.css               Reset + global element defaults + layout utility classes (.container, .section, ...)
-  components.css         Reusable pieces — nav, buttons, cards, forms, accordion, footer, gallery lightbox
-  sections.css           Page-specific layout for each section (hero, services, work tiles, pricing, ...) + responsive rules
-  animations.css         Scroll-reveal classes, hero motion, keyframes
+  variables.css          Fonts, shared colors and spacing for every page
+  base.css               Reset + global element defaults
+  components.css         Nav, buttons, forms, accordion, footer, gallery lightbox
+  home.css               Home page only. Full-screen "chapter" colors are at the top
+  sections.css           Project form and legal pages
   admin.css              Bare-bones styling for admin.html only
 
+fonts/                   Geologica (self-hosted, OFL license)
+
 js/
+  paper-scene.js         The 3D paper stage: flight between shapes, cursor, click, lighting
+  paper-shapes.js        The shapes themselves (logo, phone, cup, plane, ...)
+  vendor/three.min.js    three.js 0.188, trimmed to the parts the stage uses
   i18n-data.js           Translation dictionaries (en/ru/es) — see "Languages" below
   i18n.js                Applies translations based on data-i18n attributes + the language switcher
   theme.js               Light/dark toggle, persisted in localStorage
-  nav.js                 Sticky header, mobile menu, active-link highlighting
-  animations.js          Scroll-reveal (IntersectionObserver) + hero scroll-scrub + process stepper fill
+  nav.js                 Mobile menu, active-link highlighting
   faq.js                 FAQ accordion open/close
   form.js                Start-a-Project form validation + submission (see below)
-  particle-logo.js       Renders every [data-particle-logo] (hero + about) as an interactive
-                         particle field sampled from images/Logo.png — glow colors, idle
-                         wander, hover/scroll scatter strength are tunable constants at the top
-  cube.js                Cursor-tracking 3D cube (Luxury/3D Product work tile), pure CSS 3D
-  node-network.js        Animated node graph (AI/Technology work tile), canvas-based
   project-gallery.js     Powers the "View Project" lightbox from data/projects.json + renders
                          any admin-added portfolio tiles after the built-in five
   pricing-override.js    Applies data/pricing.json's name/price on top of the static defaults
@@ -58,9 +57,6 @@ images/
   Logo.png               Studio mark — used as nav logo, hero centerpiece, and background accent
   favicon/                Generated favicon set (all sizes) — regenerate from Logo.png if the logo changes
   portfolio/              Screenshots uploaded through admin.html land here automatically
-
-tools/
-  paper-cut.py           Generator for the layered paper-cut SVGs (see "Design system" below)
 
 admin-worker/            Cloudflare Worker source — the only backend piece; GitHub Pages
                          itself serves everything above as static files. See "Admin panel" below.
@@ -72,7 +68,7 @@ admin-worker/            Cloudflare Worker source — the only backend piece; Gi
 2. **Social links** — not set up yet. Commented-out, ready-to-use blocks are in `index.html` (footer and contact section, search for "Social links"). Uncomment and fill in real URLs once profiles exist.
 3. **Phone number** (optional) — a commented example is next to the contact email in `index.html`.
 4. **Legal pages** — `privacy.html` and `terms.html` are a thorough, US-small-business-oriented draft (CCPA/COPPA-aware privacy policy, Pennsylvania-governed terms with a standard liability cap). They were written to a good US-law standard but are still AI-drafted, not attorney-certified — worth a quick pass by a Pennsylvania attorney before relying on them commercially, especially once e-commerce/payment flows are involved.
-5. **Work / Showcase** — the five projects are demonstration placeholders (abstract illustrations, no real screenshots). Their "View Project" buttons open a lightbox gallery fed by `data/projects.json`; add real screenshots through `admin.html` as client work is completed (see "Admin panel" below) — until then they show a "coming soon" message.
+5. **Work / Showcase** — the five projects are demonstration placeholders (3D illustrations, no real screenshots). A "View Project" button appears on a project once it has screenshots in `data/projects.json`; add real screenshots through `admin.html` as client work is completed (see "Admin panel" below).
 6. **Admin panel backend** — `admin.html` needs `admin-worker/` deployed and `js/admin.js`'s `API_BASE` pointed at it before it works (see "Admin panel" below). Until then the page loads fine but every action fails with "Failed to fetch".
 
 ## Languages
@@ -89,33 +85,26 @@ The site supports English, Russian and Spanish via a small custom i18n system (n
 
 ## Design system
 
-Warm greige "clay" base, frosted-glass cards and a monochrome graphite accent, with
-layered paper-cut shapes in teal / coral / warm gray as the signature element.
+The logo is a folded strip of paper, so the home page is one stack of paper:
+the same few thousand tiles fold into a new object for every section.
 
-- **Tokens** — all in `css/variables.css`: base colors, the accent
-  (`--color-accent`: dark graphite in light theme, light pearl in dark theme;
-  `--color-accent-contrast` for text/icons on top of it, `--icon-arrow` for
-  the button arrow), glass surfaces (`--glass-*`), and the paper layer
-  gradients (`--pg-*`). Light and dark themes each define their own set.
-- **Split-weight headlines** — any `h1`/`h2` containing a `<strong>` renders
-  light/soft-gray with the `<strong>` words bold and dark. Titles that use it
-  are translated with `data-i18n-html`, so keep the `<strong>` in all three
-  languages in `js/i18n-data.js`.
-- **Buttons** — `.btn-primary` is a frosted pill with the graphite arrow circle
-  built in (CSS only, no extra markup); `.btn-ghost` is the outlined pill.
-- **Glass** — `.card`, `.glass`, `.bubble` (round index badge), `.chip`.
-  Add `card-glow glow-sand|glow-teal|glow-coral` to a card for the soft
-  colored light in its corner.
-- **Paper-cut SVGs** — generated by `tools/paper-cut.py` and pasted inline.
-  Every page has one hidden `<svg class="paper-defs">` right after `<body>`
-  holding the shared gradients and shadow filters the layers reference — keep
-  it when adding a new page that shows paper layers (the footer strip does).
+- **Which object appears** — `data-shape="cup"` on an element in `index.html`.
+  Names are listed in `SHAPES` in `js/paper-shapes.js`. `data-side` picks the
+  half of the screen, `data-step` highlights a stair in the process section.
+- **Section color** — `data-chapter="sun"`. Colors are at the top of
+  `css/home.css`, one set for the light theme and one for the dark.
+- **New object** — add a function to `js/paper-shapes.js` that returns
+  surfaces, and register it in `SHAPES`. The tiles are cut automatically.
+- **Fallbacks** — no WebGL: flat colors and the static logo. Reduced motion:
+  objects switch without flying. Slow device: lower render resolution.
+- **Needs a server** — the stage is a JavaScript module, so preview with
+  `python -m http.server`; opening `index.html` as a file shows the flat version.
 
 ## Editing tips
 
 - Colors, fonts, spacing: everything lives in `css/variables.css` as CSS custom properties — change a value there and it updates everywhere.
 - Adding a new FAQ question: copy one `.accordion-item` block in `index.html`'s `#faq` section — `js/faq.js` wires up any number of them automatically.
-- Adding a new Work tile: copy one `<article class="work-tile">` block, alternate `section-alt`/no-class and the SVG's colors for visual rhythm.
+- Adding a new Work screen: copy one `<article class="show">` block and set its `data-chapter`, `data-shape` and `data-side`.
 - **After editing any CSS or JS file, browsers may keep serving the old cached copy.** Every `<link>`/`<script>` tag has a `?v=N` on the end — bump that number (in all 4 HTML files) whenever you change a CSS/JS file and want visitors' browsers to fetch the new version immediately instead of waiting for their cache to expire.
 
 ## Admin panel (`admin.html`)

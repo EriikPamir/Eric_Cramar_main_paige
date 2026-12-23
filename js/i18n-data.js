@@ -29,6 +29,7 @@ window.I18N = {
     "hero.subtitle": "Websites, web applications and digital experiences built for modern businesses.",
     "hero.cta_primary": "Start a Project",
     "hero.cta_secondary": "Explore Our Work",
+    "hero.hint": "Click the paper.",
 
     "value.eyebrow": "Why it matters",
     "value.title": "A website should do more than <strong>simply exist online.</strong>",
@@ -408,6 +409,7 @@ window.I18N = {
     "hero.subtitle": "Сайты, веб-приложения и цифровые решения для современного бизнеса.",
     "hero.cta_primary": "Начать проект",
     "hero.cta_secondary": "Наши работы",
+    "hero.hint": "Кликните по бумаге.",
 
     "value.eyebrow": "Почему это важно",
     "value.title": "Сайт должен быть не просто <strong>присутствием в интернете.</strong>",
@@ -787,6 +789,7 @@ window.I18N = {
     "hero.subtitle": "Sitios web, aplicaciones web y experiencias digitales creadas para negocios modernos.",
     "hero.cta_primary": "Iniciar un proyecto",
     "hero.cta_secondary": "Ver nuestros proyectos",
+    "hero.hint": "Haz clic en el papel.",
 
     "value.eyebrow": "Por qué importa",
     "value.title": "Un sitio web debería ser mucho más que una <strong>simple presencia en línea.</strong>",

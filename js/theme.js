@@ -1,5 +1,5 @@
 /* Light/Dark theme toggle. Persists choice in localStorage; falls back to
-   the OS preference (handled in CSS) when the user hasn't chosen yet. */
+   the OS preference when the user hasn't chosen yet. */
 (function () {
   var STORAGE_KEY = "eks-theme";
   var root = document.documentElement;
@@ -8,7 +8,7 @@
     if (theme === "light" || theme === "dark") {
       root.setAttribute("data-theme", theme);
     } else {
-      root.removeAttribute("data-theme");
+      root.setAttribute("data-theme", window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     }
   }
 

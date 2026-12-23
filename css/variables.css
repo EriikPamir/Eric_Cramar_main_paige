@@ -1,224 +1,74 @@
 /* ==========================================================================
    Design tokens — Eric Kramar Studio LLC
-   Change colors, fonts and spacing here; everything else reads from these.
+   Shared by every page. The home page's full-screen colours ("chapters")
+   live at the top of css/home.css.
 
-   Look: warm greige "clay" base, frosted-glass surfaces with soft glows,
-   a monochrome graphite accent (light pearl in the dark theme), and
-   layered paper-cut shapes in teal / coral / warm gray (see the --pg-*
-   paper tokens at the bottom of each theme) as the only real color.
+   Look: flat saturated colour, plum ink, white paper with sharp cut edges.
    ========================================================================== */
 
+@font-face { font-family: "Geologica"; src: url("../fonts/geologica-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Geologica"; src: url("../fonts/geologica-latin-ext.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Geologica"; src: url("../fonts/geologica-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+
 :root {
-  /* ---- Light theme (default) ---- */
-  --color-bg: #ebe7e3;            /* warm greige page background */
-  --color-bg-alt: #e4dfda;        /* alternating band / footer */
-  --color-surface: #f6f3f0;       /* solid surface (inputs, opaque cards) */
-  --color-text: #1f1c1a;
-  --color-text-muted: #66605a;    /* body copy on greige — 5:1 */
-  --color-text-soft: #857e77;     /* light half of split headlines (large text only) */
-  --color-border: rgba(31, 28, 26, 0.09);
-  --color-border-strong: rgba(31, 28, 26, 0.16);
+  --page: #ecebf1;      /* page background */
+  --ink: #1d1524;       /* text and solid buttons */
+  --surface: #ffffff;   /* forms, legal text */
+  --color-coral: #f2685d;
+  --color-danger: #b3261e;
+  --color-success: #0b776d;
 
-  /* ---- Accent: dark graphite (buttons, dots, active states) ---- */
-  --color-accent: #2b2724;
-  --color-accent-hi: #6b635c;     /* gradient highlight on glossy balls */
-  --color-accent-deep: #141211;   /* gradient shadow side */
-  --color-accent-text: #2b2724;   /* accent used as small text */
-  --color-accent-contrast: #ffffff; /* text/icons sitting on the accent */
-  --accent-glow: rgba(31, 28, 26, 0.38);
-  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
+  /* Older names still used by admin.css */
+  --color-bg: var(--page);
+  --color-bg-alt: var(--page);
+  --color-surface: var(--surface);
+  --color-text: var(--ink);
+  --color-text-muted: color-mix(in srgb, var(--ink) 74%, var(--page));
+  --color-border: color-mix(in srgb, var(--ink) 16%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--ink) 45%, transparent);
+  --color-accent: var(--ink);
 
-  /* ---- Paper-cut palette (flat colors for UI bits) ---- */
-  --color-teal: #2fb5a9;
-  --color-teal-light: #8fdcd2;
-  --color-coral: #f0736a;
-  --color-gray-warm: #a19b95;
+  --font-body: "Geologica", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --font-mono: var(--font-body);
 
-  /* ---- Glass surfaces ---- */
-  --glass-fill: linear-gradient(150deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.34));
-  --glass-fill-strong: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
-  --glass-solid: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.78);
-  --glass-blur: blur(18px) saturate(140%);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-
-  /* ---- Shadows (warm-tinted, very soft) ---- */
-  --shadow-soft: 0 1px 2px rgba(74, 52, 38, 0.05), 0 12px 32px -12px rgba(74, 52, 38, 0.18);
-  --shadow-lifted: 0 2px 6px rgba(74, 52, 38, 0.06), 0 30px 60px -24px rgba(74, 52, 38, 0.32);
-
-  /* ---- Background glows behind the glass ---- */
-  --glow-sand: rgba(176, 164, 152, 0.34);
-  --glow-teal: rgba(95, 205, 192, 0.3);
-  --glow-coral: rgba(240, 115, 106, 0.26);
-
-  /* ---- Paper-cut layers (gradient stops: top-left -> bottom-right) ---- */
-  --pg-teal-1: #74d3c8;
-  --pg-teal-2: #2fb5a9;
-  --pg-teal-light-1: #cdefe9;
-  --pg-teal-light-2: #8fdcd2;
-  --pg-coral-1: #f9a59b;
-  --pg-coral-2: #ee6d64;
-  --pg-gray-1: #c9c3bd;
-  --pg-gray-2: #a19b95;
-  --pg-gray-light-1: #ece8e4;
-  --pg-gray-light-2: #d2ccc6;
-  --pg-footer-1: #e4dfda;
-  --pg-footer-2: #e4dfda;
-  --paper-top: #faf8f6;           /* the "white sheet" the layers are cut into */
-  --paper-shadow: #4a3426;
-  --paper-shadow-opacity: 0.3;
-  --paper-edge: rgba(255, 255, 255, 0.5);
-  --chip-fill: linear-gradient(150deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.58));
-  --logo-shadow: drop-shadow(0 10px 14px rgba(74, 52, 38, 0.22)) drop-shadow(0 2px 3px rgba(74, 52, 38, 0.18));
-
-  /* ---- Status colors ---- */
-  --color-danger: #b42318;
-  --color-success: #13695f;
-
-  /* ---- Typography ---- */
-  --font-display: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-body: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
-
-  --fs-hero: clamp(2.5rem, 3.7vw + 1rem, 4.35rem);
-  --fs-h2: clamp(2.1rem, 2.8vw + 1rem, 3.4rem);
-  --fs-h3: clamp(1.35rem, 0.8vw + 1rem, 1.6rem);
-  --fs-lead: clamp(1.0625rem, 0.4vw + 1rem, 1.25rem);
-  --fs-body: 1.0625rem; /* 17px */
-  --fs-small: 0.875rem;
-  --fs-micro: 0.75rem;
-
-  --lh-tight: 1.05;
+  --fs-h2: clamp(2.3rem, 4vw, 4rem);
+  --fs-h3: clamp(1.35rem, 0.8vw + 1rem, 1.7rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9rem;
+  --fs-micro: 0.82rem;
   --lh-normal: 1.55;
-  --tracking-tight: -0.035em;
 
-  /* ---- Spacing (8px base) ---- */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
   --space-6: 4rem;
-  --space-8: 6rem;
   --space-section: clamp(4.5rem, 10vw, 8rem);
 
-  /* ---- Layout ---- */
-  --container-max: 1280px;
-  --radius-sm: 14px;
-  --radius-md: 22px;
-  --radius-lg: 30px;
-  --radius-xl: 40px;
-  --radius-pill: 9999px;
+  --container-max: 1520px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-pill: 4px;
 
-  /* ---- Motion ---- */
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 400ms;
-  --duration-slow: 700ms;
-
-  --nav-height: 64px;
-  --nav-gap: 14px; /* floating nav's distance from the viewport edge */
-
+  --duration-fast: 160ms;
+  --duration-base: 380ms;
+  --nav-height: 68px;
   color-scheme: light;
 }
 
-/* ---- Dark theme: warm graphite, same glass + paper language ---- */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --color-bg: #1b1917;
-    --color-bg-alt: #211e1c;
-    --color-surface: #26231f;
-    --color-text: #f3efeb;
-    --color-text-muted: #a69f98;
-    --color-text-soft: #8a837c;
-    --color-border: rgba(255, 245, 235, 0.09);
-    --color-border-strong: rgba(255, 245, 235, 0.16);
-    --color-accent: #ece6df;
-    --color-accent-hi: #ffffff;
-    --color-accent-deep: #bdb4aa;
-    --color-accent-text: #ece6df;
-    --color-accent-contrast: #1b1917;
-    --accent-glow: rgba(255, 245, 235, 0.22);
-    --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1917' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
-    --glass-fill: linear-gradient(150deg, rgba(255, 245, 235, 0.075), rgba(255, 245, 235, 0.025));
-    --glass-fill-strong: linear-gradient(150deg, rgba(255, 245, 235, 0.12), rgba(255, 245, 235, 0.05));
-    --glass-solid: rgba(255, 245, 235, 0.06);
-    --glass-border: rgba(255, 245, 235, 0.1);
-    --glass-highlight: inset 0 1px 0 rgba(255, 245, 235, 0.08);
-    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-    --shadow-lifted: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
-    --glow-sand: rgba(255, 245, 235, 0.05);
-    --glow-teal: rgba(47, 181, 169, 0.16);
-    --glow-coral: rgba(240, 115, 106, 0.14);
-    --pg-teal-1: #45bdb1;
-    --pg-teal-2: #1f8f85;
-    --pg-teal-light-1: #86d6cc;
-    --pg-teal-light-2: #4fb3a8;
-    --pg-coral-1: #f2897f;
-    --pg-coral-2: #d65c53;
-    --pg-gray-1: #5b544e;
-    --pg-gray-2: #47413c;
-    --pg-gray-light-1: #3e3935;
-    --pg-gray-light-2: #332f2b;
-    --pg-footer-1: #211e1c;
-    --pg-footer-2: #211e1c;
-    --paper-top: #262320;
-    --paper-shadow: #000000;
-    --paper-shadow-opacity: 0.55;
-    --paper-edge: rgba(255, 245, 235, 0.07);
-    --chip-fill: linear-gradient(150deg, rgba(52, 47, 43, 0.9), rgba(38, 35, 31, 0.78));
-    --logo-shadow: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
-    --color-danger: #ff8a7d;
-    --color-success: #8fdcd2;
-    color-scheme: dark;
-  }
-}
-
+/* The theme is always set on <html> by js/theme.js */
 :root[data-theme="dark"] {
-  --color-bg: #1b1917;
-  --color-bg-alt: #211e1c;
-  --color-surface: #26231f;
-  --color-text: #f3efeb;
-  --color-text-muted: #a69f98;
-  --color-text-soft: #8a837c;
-  --color-border: rgba(255, 245, 235, 0.09);
-  --color-border-strong: rgba(255, 245, 235, 0.16);
-  --color-accent: #ece6df;
-  --color-accent-hi: #ffffff;
-  --color-accent-deep: #bdb4aa;
-  --color-accent-text: #ece6df;
-  --color-accent-contrast: #1b1917;
-  --accent-glow: rgba(255, 245, 235, 0.22);
-  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1917' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
-  --glass-fill: linear-gradient(150deg, rgba(255, 245, 235, 0.075), rgba(255, 245, 235, 0.025));
-  --glass-fill-strong: linear-gradient(150deg, rgba(255, 245, 235, 0.12), rgba(255, 245, 235, 0.05));
-  --glass-solid: rgba(255, 245, 235, 0.06);
-  --glass-border: rgba(255, 245, 235, 0.1);
-  --glass-highlight: inset 0 1px 0 rgba(255, 245, 235, 0.08);
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-  --shadow-lifted: 0 2px 6px rgba(0, 0, 0, 0.35), 0 30px 60px -24px rgba(0, 0, 0, 0.7);
-  --glow-sand: rgba(255, 245, 235, 0.05);
-  --glow-teal: rgba(47, 181, 169, 0.16);
-  --glow-coral: rgba(240, 115, 106, 0.14);
-  --pg-teal-1: #45bdb1;
-  --pg-teal-2: #1f8f85;
-  --pg-teal-light-1: #86d6cc;
-  --pg-teal-light-2: #4fb3a8;
-  --pg-coral-1: #f2897f;
-  --pg-coral-2: #d65c53;
-  --pg-gray-1: #5b544e;
-  --pg-gray-2: #47413c;
-  --pg-gray-light-1: #3e3935;
-  --pg-gray-light-2: #332f2b;
-  --pg-footer-1: #211e1c;
-  --pg-footer-2: #211e1c;
-  --paper-top: #262320;
-  --paper-shadow: #000000;
-  --paper-shadow-opacity: 0.55;
-  --paper-edge: rgba(255, 245, 235, 0.07);
-  --chip-fill: linear-gradient(150deg, rgba(52, 47, 43, 0.9), rgba(38, 35, 31, 0.78));
-  --logo-shadow: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
-  --color-danger: #ff8a7d;
-  --color-success: #8fdcd2;
+  --page: #17121c;
+  --ink: #f7f3fb;
+  --surface: #241c2c;
+  --color-danger: #ff9a90;
+  --color-success: #8fe0d5;
   color-scheme: dark;
 }

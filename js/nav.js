@@ -1,4 +1,4 @@
-/* Sticky nav border-on-scroll, mobile menu toggle, and active-link
+/* Mobile menu toggle, and active-link
    highlighting as the visitor scrolls past each section. */
 document.addEventListener("DOMContentLoaded", function () {
   var nav = document.querySelector("[data-nav]");
@@ -7,22 +7,27 @@ document.addEventListener("DOMContentLoaded", function () {
   var burger = nav.querySelector("[data-nav-burger]");
   var links = Array.prototype.slice.call(nav.querySelectorAll(".nav__links a[href^='#']"));
 
-  window.addEventListener(
-    "scroll",
-    function () {
-      nav.classList.toggle("is-scrolled", window.scrollY > 8);
-    },
-    { passive: true }
-  );
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
 
   if (burger) {
     burger.addEventListener("click", function () {
-      nav.classList.toggle("is-open");
+      setOpen(!nav.classList.contains("is-open"));
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        setOpen(false);
+        burger.focus();
+      }
     });
 
     links.forEach(function (link) {
       link.addEventListener("click", function () {
-        nav.classList.remove("is-open");
+        setOpen(false);
       });
     });
   }
