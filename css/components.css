@@ -306,3 +306,8 @@
 .gallery-modal__image[hidden] {
   display: none;
 }
+
+/* Smallest phones: keep the menu button on screen */
+@media (max-width: 359px) {
+  .nav .sound-toggle { display: none; }
+}
