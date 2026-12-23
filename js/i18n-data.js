@@ -4,6 +4,16 @@
    English if a key is missing in the active language. */
 window.I18N = {
   en: {
+    "a11y.sound": "Paper sounds",
+    "sign.title": "What is your business called?",
+    "sign.placeholder": "Type the name",
+    "sign.cta": "Build its website",
+    "sign.hello": "Hello",
+    "calc.title": "How big is your website?",
+    "calc.pages": "Pages:",
+    "calc.note": "Starting estimate: $300 for the first page and $70 for each additional page. The final price depends on scope and functionality.",
+    "calc.cta": "Start with this size",
+    "calc.need": "New website, pages: ",
     "meta.title": "Eric Kramar Studio — We build the digital presence your business deserves",
     "meta.description": "Eric Kramar Studio LLC builds modern websites, web applications and digital experiences for small and medium businesses.",
     "a11y.skip_link": "Skip to content",
@@ -384,6 +394,16 @@ window.I18N = {
   },
 
   ru: {
+    "a11y.sound": "Звуки бумаги",
+    "sign.title": "Как называется ваш бизнес?",
+    "sign.placeholder": "Введите название",
+    "sign.cta": "Создать для него сайт",
+    "sign.hello": "Привет",
+    "calc.title": "Какого размера будет ваш сайт?",
+    "calc.pages": "Страниц:",
+    "calc.note": "Начальная оценка: $300 за первую страницу и $70 за каждую следующую. Итоговая цена зависит от объёма и функциональности.",
+    "calc.cta": "Начать с таким размером",
+    "calc.need": "Новый сайт, страниц: ",
     "meta.title": "Eric Kramar Studio — Мы создаём цифровое присутствие, которого заслуживает ваш бизнес",
     "meta.description": "Eric Kramar Studio LLC создаёт современные сайты, веб-приложения и цифровые решения для малого и среднего бизнеса.",
     "a11y.skip_link": "Перейти к содержимому",
@@ -764,6 +784,16 @@ window.I18N = {
   },
 
   es: {
+    "a11y.sound": "Sonidos de papel",
+    "sign.title": "¿Cómo se llama tu negocio?",
+    "sign.placeholder": "Escribe el nombre",
+    "sign.cta": "Crear su sitio web",
+    "sign.hello": "Hola",
+    "calc.title": "¿Qué tamaño tendrá tu sitio web?",
+    "calc.pages": "Páginas:",
+    "calc.note": "Estimación inicial: $300 por la primera página y $70 por cada página adicional. El precio final depende del alcance y la funcionalidad.",
+    "calc.cta": "Empezar con este tamaño",
+    "calc.need": "Sitio web nuevo, páginas: ",
     "meta.title": "Eric Kramar Studio — Creamos la presencia digital que tu negocio merece",
     "meta.description": "Eric Kramar Studio LLC crea sitios web modernos, aplicaciones web y experiencias digitales para pequeñas y medianas empresas.",
     "a11y.skip_link": "Saltar al contenido",

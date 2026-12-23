@@ -26,38 +26,17 @@
   margin-bottom: var(--space-3);
 }
 
-.project-form-aside ul {
-  margin-top: var(--space-4);
-  display: grid;
-  gap: 0.6rem;
-}
+.next-steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+.next-steps li { counter-increment: s; line-height: 1.4; }
+.next-steps li::before { content: counter(s); display: block; font-weight: 800; font-size: 2.6rem; line-height: 1; letter-spacing: -0.04em; margin-bottom: 0.5rem; }
 
-.project-form-aside ul li {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.75rem 1rem 0.75rem 0.75rem;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  color: var(--color-text-muted);
-  font-size: var(--fs-small);
-}
+/* The form is a white sheet with its own ink, whatever colour the page is */
+.project-form-main form.card { --page: var(--surface); --ink: #1d1524; color: var(--ink);
+  --color-text: var(--ink); --color-accent: var(--ink); --color-border-strong: color-mix(in srgb, var(--ink) 45%, transparent);
+  --color-text-muted: color-mix(in srgb, var(--ink) 74%, var(--surface)); }
+:root[data-theme="dark"] .project-form-main form.card { --ink: #f7f3fb; }
 
-.project-form-aside ul li .mono {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 3px;
-  background: var(--ink);
-  color: var(--page);
-  font-size: var(--fs-micro);
-  font-weight: 600;
-}
-
-.project-form-layout > form.card {
+.project-form-main form.card {
   padding: var(--space-5) var(--space-4);
   background: var(--surface);
 }
@@ -108,7 +87,7 @@
 }
 
 /* Cut corner, same as the pricing sheets on the home page */
-.project-form-layout > form.card,
+.project-form-main form.card,
 .legal-page {
   clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%);
 }
@@ -116,9 +95,15 @@
 @media (max-width: 900px) {
   .project-form-layout { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .project-form-aside { position: static; }
+  .has-3d .project-form-aside { padding-top: 40svh; }
+  .has-3d .project-form-page { padding-top: var(--nav-height); }
 }
 
 @media (max-width: 640px) {
+  .next-steps { grid-template-columns: 1fr; }
   .legal-page { padding: 2.5rem 1.25rem; }
-  .project-form-layout > form.card { padding: 2.5rem 1.25rem 1.5rem; }
+  .project-form-main form.card { padding: 2.5rem 1.25rem 1.5rem; }
 }
+
+/* The object beside the form slides under the footer, not behind its text */
+main:has(.project-form-page) ~ .footer { background: var(--page); }

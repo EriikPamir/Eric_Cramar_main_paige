@@ -14,7 +14,7 @@
    each section falls back to a flat colour.
    --------------------------------------------------------------------- */
 import * as T from "./vendor/three.min.js";
-import { fill, SHAPES } from "./paper-shapes.js?v=18";
+import { fill } from "./paper-shapes.js?v=19";
 
 const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -108,7 +108,15 @@ function start() {
 
   /* ---- Tile state ---- */
   const cache = {};
-  const get = (name) => cache[name] || (cache[name] = fill(name, COUNT, toRGB));
+  let made = [];
+  function get(name) {
+    if (!cache[name]) {
+      cache[name] = fill(name, COUNT, toRGB);
+      /* Typed names and page counts are endless: keep only the latest few */
+      if (cache[name].def.param) { made.push(name); if (made.length > 14) delete cache[made.shift()]; }
+    }
+    return cache[name];
+  }
   const fPos = new Float32Array(COUNT * 3), fU = new Float32Array(COUNT * 3), fV = new Float32Array(COUNT * 3);
   const cPos = new Float32Array(COUNT * 3), cU = new Float32Array(COUNT * 3), cV = new Float32Array(COUNT * 3);
   const axis = new Float32Array(COUNT * 3), wind = new Float32Array(COUNT * 3), wait = new Float32Array(COUNT);
@@ -129,13 +137,17 @@ function start() {
     mesh.instanceColor.array.set([1, 1, 1], i * 3);
   }
 
+  let calmer = 1;
   let shape = null, stop = null, step = -1, t0 = 0, time = 0, span = 1.5;
   function go(name) {
     if (shape && shape.name === name) return;
     fPos.set(cPos); fU.set(cU); fV.set(cV);
-    span = shape ? 1.25 : 1.9;
-    shape = get(name);
+    const next = get(name), same = shape && shape.def === next.def;
+    span = !shape ? 1.9 : same ? 0.7 : 1.25; /* a changed letter or page is a quick refold */
+    calmer = same ? 0.35 : 1;
+    shape = next;
     t0 = time;
+    dispatchEvent(new CustomEvent("paperfold", { detail: { span } }));
   }
 
   /* ---- Pointer ---- */
@@ -148,10 +160,29 @@ function start() {
     seen = true;
   }, { passive: true });
   document.addEventListener("pointerleave", () => { seen = false; });
+  /* Drag an object to spin it; it eases back on its own */
+  const spin = new T.Vector2(), push = new T.Vector2();
+  let grab = null, dragged = false;
+  const free = (e) => !e.target.closest("a, button, input, select, textarea, label, form, .plan, .accordion-item, .gallery-modal, .nav, h1, h2, h3, h4, p, li");
+  addEventListener("pointerdown", (e) => {
+    dragged = false;
+    if (e.pointerType === "touch" || e.button || !shape || shape.def.full || !free(e)) return;
+    grab = [e.clientX, e.clientY]; root.classList.add("is-dragging");
+  });
+  addEventListener("pointermove", (e) => {
+    if (!grab) return;
+    const dx = e.clientX - grab[0], dy = e.clientY - grab[1];
+    if (Math.abs(dx) + Math.abs(dy) > 3) dragged = true;
+    grab = [e.clientX, e.clientY];
+    push.set(dx * 0.5, dy * 0.3); spin.x += dx * 0.009; spin.y = clamp(spin.y + dy * 0.006, -1.1, 1.1);
+  }, { passive: true });
+  const drop = () => { grab = null; root.classList.remove("is-dragging"); };
+  addEventListener("pointerup", drop); addEventListener("pointercancel", drop); addEventListener("blur", drop);
+
   addEventListener("click", (e) => {
-    if (calm.matches || e.target.closest("a, button, input, .plan, .accordion-item, .gallery-modal")) return;
+    if (dragged || calm.matches || e.target.closest("a, button, input, select, textarea, label, form, .plan, .accordion-item, .gallery-modal")) return;
     ray.setFromCamera(new T.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2), camera);
-    if (ray.ray.intersectPlane(face, bang)) { holder.updateMatrixWorld(); holder.worldToLocal(bang); bangAt = time; }
+    if (ray.ray.intersectPlane(face, bang)) { holder.updateMatrixWorld(); holder.worldToLocal(bang); bangAt = time; dispatchEvent(new CustomEvent("paperburst")); }
   });
 
   /* ---- Layout ---- */
@@ -173,13 +204,19 @@ function start() {
     const full = shape.def.full, tall = innerWidth <= 900;
     if (full) return { x: 0, y: 0, s: tall ? 0.8 : max(1, W / 11.5) };
     const z = shape.def.size || 1, dy = shape.def.y || 0;
+    if (stop.dataset.place === "form") {
+      if (tall) return { x: 0, y: H * 0.27, s: min(W * (shape.def.wide ? 0.82 / 6.8 : 0.8 / 5), (H * 0.32) / 5) * z };
+      const w = W * 0.37;
+      return { x: -W * 0.27, y: -H * 0.2, s: min(w / (shape.def.wide ? 6.8 : 5), (H * 0.56) / 5) * z };
+    }
+    if (shape.def.wide) return tall ? { x: 0, y: H * 0.2, s: (W * 0.86) / 6.8 } : { x: 0, y: H * 0.13, s: min(W * 0.8, H * 1.25) / 6.8 };
     if (tall) return { x: 0, y: H * 0.235 + dy * 0.5, s: (min(W * 0.86, H * 0.43) / 5) * z };
     const side = stop.dataset.side === "left" ? -1 : stop.dataset.side === "center" ? 0 : 1;
     return { x: side * W * (stop.id === "home" ? 0.275 : 0.24), y: dy - 0.12, s: (min(W * 0.45, H * 0.8) / 4.9) * z };
   }
 
   const m = mesh.instanceMatrix.array, col = mesh.instanceColor.array;
-  const sheet = [1, 1, 1];
+  const sheet = [1, 1, 1], turnTo = new T.Vector3(), bank = new T.Vector2();
   let first = true;
 
   function tiles(dt) {
@@ -202,7 +239,7 @@ function start() {
       }
 
       x = fPos[j] + (x - fPos[j]) * e; y = fPos[j + 1] + (y - fPos[j + 1]) * e; z = fPos[j + 2] + (z - fPos[j + 2]) * e;
-      if (fly > 0.001) { x += wind[j] * fly; y += wind[j + 1] * fly; z += wind[j + 2] * fly; turn += e * PI * 2; }
+      if (fly > 0.001) { x += wind[j] * fly * calmer; y += wind[j + 1] * fly * calmer; z += wind[j + 2] * fly * calmer; turn += e * PI * 2; }
       let ux = fU[j] + (SU[j] - fU[j]) * e, uy = fU[j + 1] + (SU[j + 1] - fU[j + 1]) * e, uz = fU[j + 2] + (SU[j + 2] - fU[j + 2]) * e;
       let vx = fV[j] + (SV[j] - fV[j]) * e, vy = fV[j + 1] + (SV[j + 1] - fV[j + 1]) * e, vz = fV[j + 2] + (SV[j + 2] - fV[j + 2]) * e;
 
@@ -266,7 +303,7 @@ function start() {
 
   let last = performance.now(), slow = 0, frames = 0;
   function frame(now) {
-    const raw = (now - last) / 1000, dt = min(raw, 0.05);
+    const raw = (now - last) / 1000, dt = min(raw, 0.12);
     last = now; time += dt;
     read();
 
@@ -280,12 +317,23 @@ function start() {
     place.x += (to.x - place.x) * k; place.y += (to.y - place.y) * k; place.s += (to.s - place.s) * k;
     const box = stop.getBoundingClientRect(), prog = clamp((innerHeight * 0.5 - box.top) / max(box.height, 1), 0, 1) - 0.5;
     soft.x += ((seen ? ptr.x : 0) - soft.x) * k; soft.y += ((seen ? ptr.y : 0) - soft.y) * k;
-    const live = calm.matches ? 0 : 1, home = d.make.name === "logo" && stop.id === "home";
+    const live = calm.matches ? 0 : 1, home = shape.name === "logo" && stop.id === "home";
     const sway = home ? max(0, prog) * 2 * d.sway : prog * d.sway;
     const rx = d.rot[0] - soft.y * 0.16 * live, ry = d.rot[1] + (sway + soft.x * (d.full ? 0.04 : 0.3) + (d.full ? 0 : sin(time * 0.5) * 0.09)) * live;
     const rz = d.rot[2] + (shape.name === "plane" ? sin(time * 1.1) * 0.1 * live : 0);
-    holder.rotation.x += (rx - holder.rotation.x) * k; holder.rotation.y += (ry - holder.rotation.y) * k; holder.rotation.z += (rz - holder.rotation.z) * k;
-    holder.position.set(place.x, place.y + (d.full ? 0 : sin(time * 0.9) * 0.05 * live), 0);
+    if (!grab) {
+      spin.x += push.x * 0.018; spin.y += push.y * 0.01; push.multiplyScalar(exp(-dt * 3.2));
+      if (push.length() < 0.6) { spin.x -= Math.round(spin.x / (PI * 2)) * PI * 2 * (Math.abs(spin.x) > PI ? 1 : 0); spin.multiplyScalar(exp(-dt * 1.3)); }
+    }
+    if (d.full) spin.set(0, 0);
+    turnTo.x += (rx - turnTo.x) * k; turnTo.y += (ry - turnTo.y) * k; turnTo.z += (rz - turnTo.z) * k;
+    /* The paper plane chases the cursor and banks into its turns */
+    const flying = shape.name === "plane" && seen ? live : 0, px = flying * soft.x * W * 0.13, py = flying * soft.y * H * 0.2;
+    bank.x += (px - bank.x) * k * 0.6; bank.y += (py - bank.y) * k * 0.6;
+    holder.rotation.set(turnTo.x + spin.y - (py - bank.y) * 0.45, turnTo.y + spin.x, turnTo.z - (px - bank.x) * 0.9);
+    holder.position.set(place.x + bank.x, place.y + bank.y + (d.full ? 0 : sin(time * 0.9) * 0.05 * live), 0);
+    /* Lean back while the paper is in the air, then settle */
+    camera.position.z = 11 + 0.75 * calmer * live * sin(PI * clamp((time - t0) / (span * 1.5), 0, 1));
     holder.scale.setScalar(place.s);
     holder.updateMatrixWorld();
 
@@ -293,7 +341,7 @@ function start() {
     if (hot.x > 50 || hit.x > 50) hot.copy(hit); else hot.lerp(hit, 1 - exp(-dt * 12));
 
     tiles(dt);
-    wall.material.opacity = DARK.has(root.dataset.chapter) || isDark() ? 0.36 : 0.2;
+    wall.material.opacity = stop.dataset.place === "form" && innerWidth <= 900 ? 0 : DARK.has(root.dataset.chapter) || isDark() ? 0.36 : 0.2;
     renderer.render(scene, camera);
     first = false;
   }
@@ -302,6 +350,6 @@ function start() {
   renderer.domElement.addEventListener("webglcontextlost", () => { root.classList.remove("has-3d"); root.classList.add("no-3d"); renderer.setAnimationLoop(null); addEventListener("scroll", paint, { passive: true }); });
 
   /* Cut the remaining shapes while the browser is idle */
-  const rest = Object.keys(SHAPES), idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+  const rest = [...new Set(stops.map((el) => el.dataset.shape))].filter((n) => !n.includes(":")), idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
   (function next() { const n = rest.shift(); if (n) { get(n); idle(next); } })();
 }

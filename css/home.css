@@ -75,6 +75,28 @@ h2 { font-size: clamp(2.3rem, 4.6vw, 5rem); }
 @keyframes unfold { from { transform: perspective(1100px) rotateX(-88deg); opacity: 0; } 35% { opacity: 1; } }
 @keyframes appear { from { opacity: 0; } }
 
+/* ---- Your name in paper ---- */
+.sign { min-height: 120svh; }
+.sign__in { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: clamp(2rem, 8vh, 5.5rem); }
+.sign label { font-weight: 750; font-variation-settings: "SHRP" 100; letter-spacing: -0.045em; line-height: 1; font-size: clamp(1.9rem, 3.4vw, 3.6rem); margin-bottom: 1.4rem; }
+.no-3d .sign__in::before { content: attr(data-name); margin-block: auto; font-weight: 850; font-variation-settings: "SHRP" 100; font-size: clamp(3rem, 12vw, 13rem); letter-spacing: -0.05em; line-height: 0.95; overflow-wrap: anywhere; }
+.sign__row { display: flex; gap: 0.75rem; max-width: 58rem; }
+.sign input { flex: 1; min-width: 0; min-height: 60px; padding: 0.5rem 1.25rem; border: 2px solid var(--ink); border-radius: 4px; background: var(--page); font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 600; }
+.sign input::placeholder { color: inherit; opacity: 0.72; font-weight: 400; }
+
+/* ---- Price calculator ---- */
+.show--calc h2 { font-size: clamp(2.3rem, min(4.7vw, 9vh), 5.2rem); margin-bottom: clamp(1.5rem, 5vh, 3rem); }
+.calc__label { display: block; font-size: 1.35rem; font-weight: 650; }
+.calc__range { -webkit-appearance: none; appearance: none; width: 100%; max-width: 35rem; height: 48px; margin: 0.25rem 0 0; background: none; cursor: pointer; }
+.calc__range::-webkit-slider-runnable-track { height: 6px; background: currentColor; border-radius: 3px; }
+.calc__range::-moz-range-track { height: 6px; background: currentColor; border-radius: 3px; }
+.calc__range::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 44px; margin-top: -19px; border-radius: 3px; background: #ffbe3d; border: 0; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25); }
+.calc__range::-moz-range-thumb { width: 34px; height: 44px; border-radius: 3px; background: #ffbe3d; border: 0; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25); }
+.calc__price { font-weight: 850; font-variation-settings: "SHRP" 100; font-size: clamp(5rem, min(11vw, 20vh), 11.5rem); letter-spacing: -0.06em; line-height: 1; margin-block: 0.4rem 1rem; font-feature-settings: "tnum"; }
+.show--calc .actions { margin-top: 1.75rem; }
+
+.is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+
 /* ---- Bands: text-led sections over the rolling sheet ---- */
 .band { padding-block: clamp(6rem, 15vh, 11rem) clamp(9rem, 30vh, 18rem); }
 .band--intro { min-height: 100svh; }
@@ -187,7 +209,13 @@ h2 { font-size: clamp(2.3rem, 4.6vw, 5rem); }
   .show > .wrap { position: static; align-items: flex-end; padding-top: 52svh; padding-bottom: 8svh; }
   .more-work .work-tile__grid { grid-template-columns: 1fr; }
 }
+@media (max-width: 900px) {
+  .sign { min-height: 100svh; }
+  .sign__in { position: static; }
+}
 @media (max-width: 560px) {
+  .sign__row { flex-direction: column; }
+  .sign input { flex: none; }
   .notes, .plans { grid-template-columns: 1fr; }
   .show__facts { gap: 1rem; }
   .actions .btn { flex: 1 1 100%; }

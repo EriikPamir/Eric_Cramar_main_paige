@@ -21,6 +21,8 @@
 .theme-toggle .icon-moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
 :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+.sound-toggle .on, .sound-toggle[aria-pressed="true"] .off { display: none; }
+.sound-toggle[aria-pressed="true"] .on { display: inline; }
 .nav .nav__cta { min-height: 44px; padding-block: 0.4rem; white-space: nowrap; }
 .nav__burger { display: none; flex-direction: column; gap: 5px; width: 44px; height: 44px; align-items: center; justify-content: center; padding: 0; }
 .nav__burger span { width: 22px; height: 2px; background: currentColor; transition: transform var(--duration-fast) ease, opacity var(--duration-fast) ease; }
@@ -28,7 +30,7 @@
 .nav.is-open .nav__burger span:nth-child(2) { opacity: 0; }
 .nav.is-open .nav__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .nav__links { display: none; }
   .nav__burger { display: flex; }
   .nav.is-open .nav__links {

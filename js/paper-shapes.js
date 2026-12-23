@@ -6,7 +6,8 @@
    apart and land as another.
 
    To add a shape: write a function returning patches, add it to SHAPES,
-   then use its name in data-shape="..." in index.html.
+   then use its name in data-shape="..." in index.html. Shapes marked
+   param take a value after a colon: data-shape="pages:5".
    --------------------------------------------------------------------- */
 
 const W = "#ffffff", PAPER = "#f3f0ec", GREY = "#cfcac5", INK = "#241a2b";
@@ -254,6 +255,81 @@ function plane() {
   ];
 }
 
+/* A letter coming out of its envelope */
+function envelope() {
+  const w = 2.05, b = -1.55, t = 0.75, m = -0.55, z = 0.3;
+  return [
+    quad([-w, b, -z], [w, b, -z], [w, t, -z], [-w, t, -z], GREY),
+    quad([-w, t, -z], [w, t, -z], [0, 2.05, -0.75], [0, 2.05, -0.75], PAPER, 1),
+    rect(0, 0.45, 3.5, 2.5, 0, W, 2), rect(-0.55, 1.2, 1.9, 0.2, 0.12, INK, 2), rect(0, 0.82, 3, 0.12, 0.1, GREY, 2), rect(-0.2, 0.56, 2.6, 0.12, 0.1, GREY, 2),
+    rect(1.2, 1.25, 0.5, 0.42, 0.14, CORAL, 2),
+    quad([-w, b, z], [0, m, z + 0.08], [-w, t, z], [-w, t, z], SUN), quad([w, b, z], [w, t, z], [0, m, z + 0.08], [0, m, z + 0.08], SUN),
+    quad([-w, b, z], [w, b, z], [0, m + 0.15, z + 0.16], [0, m + 0.15, z + 0.16], "#ffd98a"),
+    quad([-w, b, -z], [-w, b, z], [-w, t, z], [-w, t, -z], SUN), quad([w, b, z], [w, b, -z], [w, t, -z], [w, t, z], SUN), quad([-w, b, -z], [w, b, -z], [w, b, z], [-w, b, z], SUN),
+  ];
+}
+
+function coins() {
+  const out = [];
+  [[-1.35, 0.3, 4, 0.75], [0.35, -0.5, 7, 0.75], [1.75, 0.55, 2, 0.75]].forEach(([x, z, n, r], k) => {
+    for (let i = 0; i < n; i++) {
+      const y = -1.7 + i * 0.42, jx = 0.07 * sin(i * 2.3 + k), up = (q) => ({ ...q, p: (u, v) => { const c = q.p(u, v); return [c[0], c[1], c[2] + z]; } });
+      out.push(up(ring(r, y, r, y + 0.36, i % 2 ? "#e89f1c" : SUN, k + 1, x + jx)), up(ring(r, y + 0.36, 0.02, y + 0.36, "#ffd98a", k + 1, x + jx)));
+    }
+  });
+  return out;
+}
+
+/* pages:n — a site drawn as n sheets standing one behind another */
+function pages(param) {
+  const n = max(1, min(12, +param || 1)), k = 1 / (1 + (n - 1) * 0.055), out = [], tops = [CORAL, TEAL, SUN, BLUE, MINT, BLUSH];
+  for (let i = 0; i < n; i++) {
+    const o = i - (n - 1) / 2, x = o * 0.36 * k, y = o * 0.2 * k, z = -o * 0.62 * k, S = (v) => v * k;
+    const R = (cx, cy, w, h, dz, c) => out.push(rect(x + S(cx), y + S(cy), S(w), S(h), z + S(dz), c, i % 5 + 1));
+    R(0, 0, 2.7, 3.5, 0, W); R(0, 1.6, 2.7, 0.3, 0.05, INK); R(0, 0.85, 2.3, 0.9, 0.14, tops[i % 6]);
+    R(-0.35, 0.14, 1.6, 0.17, 0.08, INK); R(-0.1, -0.2, 2.1, 0.1, 0.06, GREY); R(-0.2, -0.42, 1.9, 0.1, 0.06, GREY);
+    R(-0.62, -1.1, 1.06, 0.8, 0.12, tops[(i + 1) % 6]); R(0.62, -1.1, 1.06, 0.8, 0.12, tops[(i + 2) % 6]);
+  }
+  return out;
+}
+
+/* text:Anything — letters built from square sheets, with coloured edges.
+   Works for any language the page font covers. */
+function text(param, room, toRGB) {
+  const words = param.trim().split(/\s+/), all = words.join(" ");
+  let lines = [all];
+  if (all.length > 9 && words.length > 1) {
+    let best = 1e9;
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i).join(" "), b = words.slice(i).join(" "), m = max(a.length, b.length);
+      if (m < best) { best = m; lines = [a, b]; }
+    }
+  }
+  const cv = document.createElement("canvas"), g = cv.getContext("2d", { willReadFrequently: true }), F = 120, font = `850 ${F}px Geologica, sans-serif`;
+  g.font = font;
+  const w = Math.ceil(max(...lines.map((l) => g.measureText(l).width))) + 12, h = Math.ceil(F * 1.02 * lines.length + F * 0.28);
+  cv.width = w; cv.height = h; g.font = font; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#000";
+  lines.forEach((l, i) => g.fillText(l, w / 2, F * 0.95 + i * F * 1.02));
+  const px = g.getImageData(0, 0, w, h).data;
+  const on = (x, y) => x >= 0 && y >= 0 && x < w && y < h && px[((y | 0) * w + (x | 0)) * 4 + 3] > 120;
+  const scan = (s) => {
+    const nx = Math.ceil(w / s), ny = Math.ceil(h / s), hit = (i, j) => on((i + 0.5) * s, (j + 0.5) * s), front = [], edge = [];
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (hit(i, j)) {
+      front.push([i, j]);
+      if (!hit(i - 1, j)) edge.push([i, j, -1, 0]); if (!hit(i + 1, j)) edge.push([i, j, 1, 0]);
+      if (!hit(i, j - 1)) edge.push([i, j, 0, -1]); if (!hit(i, j + 1)) edge.push([i, j, 0, 1]);
+    }
+    return { front, edge, n: front.length + edge.length };
+  };
+  let lo = 2, hi = 40;
+  for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; if (scan(m).n > room) lo = m; else hi = m; }
+  const s = hi, got = scan(s), K = min(6.6 / w, 3.3 / h), c = s * K, D = min(0.75, max(0.34, 34 * K)), out = [], gap = 0.96;
+  const X = (i) => ((i + 0.5) * s - w / 2) * K, Y = (j) => (h / 2 - (j + 0.5) * s) * K, white = toRGB(W), side = [toRGB(TEAL), toRGB(INK)];
+  for (const [i, j] of got.front) out.push({ c: [X(i), Y(j), D / 2], U: [c * gap, 0, 0], V: [0, c * gap, 0], col: white, g: 0 });
+  for (const [i, j, a, b] of got.edge) out.push({ c: [X(i) + a * c / 2, Y(j) - b * c / 2, 0], U: a ? [0, 0, -a * D] : [c * gap, 0, 0], V: a ? [0, c * gap, 0] : [0, 0, b * D], col: side[a ? 0 : 1], g: 0 });
+  return out;
+}
+
 /* rot: resting [x, y, z] angles; sway: how far it turns while you scroll;
    size / y: optional fine-tuning so it fits its half of the screen */
 export const SHAPES = {
@@ -271,6 +347,10 @@ export const SHAPES = {
   bubble: { make: bubble, rot: [0.05, 0.4, 0], sway: 0.9 },
   stairs: { make: stairs, rot: [0.36, -0.5, 0], sway: 0.3, size: 0.86 },
   field: { make: field, rot: [0.17, 0, 0], sway: 0, full: true },
+  envelope: { make: envelope, rot: [0.12, -0.4, 0.04], sway: 0.4 },
+  coins: { make: coins, rot: [0.42, -0.3, 0], sway: 0.6 },
+  pages: { make: pages, rot: [0.12, -0.62, 0], sway: 0.5, param: true },
+  text: { tiles: text, rot: [0.1, -0.2, 0], sway: 0.35, param: true, wide: true },
   plane: { make: plane, rot: [0.5, -0.95, 0.22], sway: 0.5, size: 0.86, y: 0.2 },
 };
 
@@ -283,10 +363,11 @@ function cut(patches, s) {
 /* Cut a shape into exactly `count` tiles. toRGB turns a CSS colour into
    linear [r, g, b]. Spare tiles become loose paper drifting around it. */
 export function fill(name, count, toRGB) {
-  const def = SHAPES[name], patches = def.make(), dust = def.full ? 0 : round(count * 0.02), room = count - dust;
+  const cutAt = name.indexOf(":"), param = cutAt < 0 ? "" : name.slice(cutAt + 1);
+  const def = SHAPES[cutAt < 0 ? name : name.slice(0, cutAt)], patches = def.make ? def.make(param) : [], dust = def.full ? 0 : round(count * 0.02), room = count - dust;
   let lo = 0.01, hi = 2;
   for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (cut(patches, m) > room) lo = m; else hi = m; }
-  const tiles = [];
+  const tiles = def.tiles ? def.tiles(param, room, toRGB) : [];
   for (const q of patches) {
     const nu = max(1, round(q.lu / hi)), nv = max(1, round(q.lv / hi)), gap = q.gap || 0.965;
     for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {

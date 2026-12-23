@@ -41,6 +41,7 @@ fonts/                   Geologica (self-hosted, OFL license)
 js/
   paper-scene.js         The 3D paper stage: flight between shapes, cursor, click, lighting
   paper-shapes.js        The shapes themselves (logo, phone, cup, plane, ...)
+  extras.js              Business name in paper, price calculator, reactive project form, sounds
   vendor/three.min.js    three.js 0.188, trimmed to the parts the stage uses
   i18n-data.js           Translation dictionaries (en/ru/es) — see "Languages" below
   i18n.js                Applies translations based on data-i18n attributes + the language switcher
@@ -95,6 +96,13 @@ the same few thousand tiles fold into a new object for every section.
   `css/home.css`, one set for the light theme and one for the dark.
 - **New object** — add a function to `js/paper-shapes.js` that returns
   surfaces, and register it in `SHAPES`. The tiles are cut automatically.
+- **Name in paper** — whatever the visitor types in `#sign` becomes the shape
+  `text:<name>`. It is kept in the browser (sessionStorage) and prefilled in the form.
+- **Price calculator** — first page comes from the "One-Page" plan price, each
+  extra page is `EXTRA_PAGE` in `js/extras.js`. If that changes, also update
+  `calc.note`, `pricing.plan2.desc` and `faq.q1.a` in `js/i18n-data.js`.
+- **Project form** — which object and color each field shows: `FIELDS` and
+  `SERVICES` in `js/extras.js`.
 - **Fallbacks** — no WebGL: flat colors and the static logo. Reduced motion:
   objects switch without flying. Slow device: lower render resolution.
 - **Needs a server** — the stage is a JavaScript module, so preview with

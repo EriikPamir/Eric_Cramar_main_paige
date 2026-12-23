@@ -106,12 +106,14 @@ document.addEventListener("DOMContentLoaded", function () {
     var formData = new FormData(form);
     submitBtn.disabled = true;
     submitBtn.textContent = t("start.sending");
+    form.dispatchEvent(new CustomEvent("formsending"));
 
     submitForm(formData)
       .then(function (response) {
         if (!response.ok) throw new Error("Request failed");
         showStatus("success", t("start.success"));
         form.reset();
+        form.dispatchEvent(new CustomEvent("formsent"));
       })
       .catch(function () {
         showStatus("error", t("start.error") + " " + STUDIO_EMAIL + ".");
